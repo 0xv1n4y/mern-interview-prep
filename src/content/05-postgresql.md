@@ -1,14 +1,14 @@
 # 5 · PostgreSQL & SQL
 
-The Kochi role lists **PostgreSQL as a must-have**. Expect **joins, GROUP BY, keys, indexes and transactions**, plus 1–2 live queries and probably "design the tables for our marketplace". You have a real PostgreSQL project (**Digital Classroom**), so answer with experience, not only theory.
+Many full-stack roles now list **PostgreSQL as a must-have**. Expect **joins, GROUP BY, keys, indexes and transactions**, plus 1–2 live queries and probably "design the tables for our marketplace". You have a real PostgreSQL project (**Digital Classroom**), so answer with experience, not only theory.
 
 :::note
-**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle** for the Kochi role. For SQL, **write the query on paper first**; saying it out loud isn't enough.
+**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle**. For SQL, **write the query on paper first**; saying it out loud isn't enough.
 :::
 
 ## Basics
 
-### What is PostgreSQL? When would you choose it over MongoDB? {basic}
+### What is PostgreSQL? When would you choose it over MongoDB? {basic} {p2}
 
 :::quick
 **PostgreSQL is a relational database: tables with a fixed schema, linked by keys, queried with SQL, with ACID transactions. Choose it for structured, related data where correctness matters.**
@@ -36,7 +36,7 @@ The Kochi role lists **PostgreSQL as a must-have**. Expect **joins, GROUP BY, ke
 "Can PostgreSQL store JSON?" → "Yes, the `JSONB` type stores JSON in binary form and can be indexed with a GIN index, so Postgres can handle semi-structured data too."
 :::
 
-### What are primary, foreign, unique and composite keys? {basic}
+### What are primary, foreign, unique and composite keys? {basic} {p2}
 
 :::quick
 **Primary key = identifies each row. Foreign key = points to another table's row. Unique = no duplicates. Composite = a key made of several columns together.**
@@ -74,7 +74,7 @@ CREATE TABLE usage_events (
 - In **Digital Classroom**, a usage event is identified by **device ID plus sequence number**, and that's exactly what makes **duplicate uploads impossible**.
 :::
 
-### What constraints do you use? {basic}
+### What constraints do you use? {basic} {p2}
 
 :::quick
 **`NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT` and foreign keys with the right `ON DELETE` behaviour.**
@@ -98,7 +98,7 @@ CREATE TABLE usage_events (
 - Then even a **bug in the API** or a **manual script** can't insert invalid data.
 :::
 
-### What is normalization? Explain 1NF, 2NF and 3NF. {mid}
+### What is normalization? Explain 1NF, 2NF and 3NF. {mid} {p2}
 
 :::quick
 **Normalization = split data into related tables so each fact is stored once. 1NF: one value per cell. 2NF: depends on the whole key. 3NF: depends only on the key.**
@@ -130,7 +130,7 @@ flowchart LR
 "When would you denormalize?" → "For read-heavy reports, I might store pre-computed daily totals, accepting some duplication for speed, as long as there's one clear source of truth."
 :::
 
-### Which data types matter most? (TIMESTAMPTZ, UUID, NUMERIC, JSONB…) {mid}
+### Which data types matter most? (TIMESTAMPTZ, UUID, NUMERIC, JSONB…) {mid} {p2}
 
 :::quick
 **`TIMESTAMPTZ` for every time, `NUMERIC` (or integer paise) for money, never `FLOAT`. `UUID`/`BIGINT` for IDs, `JSONB` for flexible fields.**
@@ -160,7 +160,7 @@ flowchart LR
 **Gotcha with `pg`:** `NUMERIC`, `BIGINT` and `COUNT(*)` come back as **strings** in JavaScript (to avoid losing precision). So `rows[0].count` is `"42"`, not `42`. Convert with `Number()` (or cast in SQL: `COUNT(*)::int`) and type the row correctly.
 :::
 
-### How would you design the tables for a retreat marketplace? {mid}
+### How would you design the tables for a retreat marketplace? {mid} {p2}
 
 :::quick
 **Users (guest/host), retreats, retreat dates with capacity, bookings with status, payments, and reviews, linked by foreign keys with constraints.**
@@ -231,7 +231,7 @@ CREATE INDEX ON bookings (guest_id);
 
 ## Writing queries
 
-### In what order does a SQL query actually run? {mid}
+### In what order does a SQL query actually run? {mid} {p2}
 
 :::quick
 **FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.**
@@ -254,7 +254,7 @@ flowchart LR
 - That's why you **can't use a SELECT alias in WHERE** (it doesn't exist yet), but you **can in ORDER BY**.
 :::
 
-### WHERE vs HAVING? {basic}
+### WHERE vs HAVING? {basic} {p2}
 
 :::quick
 **WHERE filters rows before grouping. HAVING filters groups after aggregation, so it can use SUM or COUNT.**
@@ -278,7 +278,7 @@ HAVING SUM(minutes) > 120;        -- filters GROUPS, after aggregation
 - For performance, I filter as much as possible in **WHERE first**, so fewer rows need grouping.
 :::
 
-### Explain the types of JOIN. {basic}
+### Explain the types of JOIN. {basic} {p2}
 
 :::quick
 **INNER = only matching rows. LEFT = all left rows, NULLs where no match. RIGHT = the opposite. FULL = everything. LEFT JOIN + `IS NULL` finds rows with no match.**
@@ -325,7 +325,7 @@ WHERE e.classroom_id IS NULL;
 - In Digital Classroom, that's the report of **classrooms that have never uploaded**.
 :::
 
-### GROUP BY with aggregates: COUNT, SUM, AVG {basic}
+### GROUP BY with aggregates: COUNT, SUM, AVG {basic} {p2}
 
 :::quick
 **GROUP BY collapses rows into one row per group; COUNT, SUM and AVG calculate per group. Every selected column must be grouped or aggregated.**
@@ -355,7 +355,7 @@ ORDER BY revenue_rupees DESC;
 - A typical report: **confirmed bookings and revenue per retreat this month**, joining retreats, dates, bookings and payments.
 :::
 
-### Subquery vs CTE (WITH)? {mid}
+### Subquery vs CTE (WITH)? {mid} {p2}
 
 :::quick
 **A CTE (`WITH`) is a named temporary result used in the main query. Same job as a subquery, but much more readable for multi-step reports.**
@@ -382,7 +382,7 @@ ORDER BY mins;
 - For performance they're **usually the same** in modern Postgres.
 :::
 
-### What are window functions? {adv}
+### What are window functions? {adv} {p3}
 
 :::quick
 **They calculate over related rows without collapsing them (unlike GROUP BY): rankings, running totals, previous/next values.**
@@ -419,7 +419,7 @@ FROM classroom_daily WHERE classroom_id = 4;
 - They're the clean answer to **"top N per group"**.
 :::
 
-### How do you handle NULLs? {basic}
+### How do you handle NULLs? {basic} {p2}
 
 :::quick
 **NULL means unknown: use `IS NULL`, never `= NULL`. `COALESCE` gives a default; `NULLIF` avoids division by zero.**
@@ -441,7 +441,7 @@ NULLIF(total, 0)              -- avoid divide-by-zero: x / NULLIF(total, 0)
 - So I only use **`COALESCE(…, 0)`** where zero is **genuinely correct**.
 :::
 
-### UNION vs UNION ALL? {basic}
+### UNION vs UNION ALL? {basic} {p2}
 
 :::quick
 **Both stack results from two queries. UNION removes duplicates (slower); UNION ALL keeps everything (faster).**
@@ -455,7 +455,7 @@ NULLIF(total, 0)              -- avoid divide-by-zero: x / NULLIF(total, 0)
 - I use **UNION ALL** unless I really need deduplication.
 :::
 
-### How would you build search for retreats? (ILIKE, full-text) {mid}
+### How would you build search for retreats? (ILIKE, full-text) {mid} {p2}
 
 :::quick
 **Simple: `ILIKE '%yoga%'` (speed it up with a `pg_trgm` index). Better: full-text search with `tsvector` + a GIN index, which handles word forms and ranking.**
@@ -491,7 +491,7 @@ ORDER BY rank DESC LIMIT 20;
 
 ## Indexes & performance
 
-### How do indexes work in PostgreSQL? Which types are there? {mid}
+### How do indexes work in PostgreSQL? Which types are there? {mid} {p2}
 
 :::quick
 **An index is a sorted lookup structure (B-tree by default) that lets Postgres find rows without scanning the whole table. It speeds reads but slightly slows writes.**
@@ -523,7 +523,7 @@ CREATE INDEX idx_devices_active ON devices (classroom_id) WHERE revoked_at IS NU
 - Every index **slows writes slightly**, so I only add ones **real queries use**.
 :::
 
-### When is an index NOT used? {adv}
+### When is an index NOT used? {adv} {p3}
 
 :::quick
 **When the query skips the index's first column, wraps the column in a function, uses a leading wildcard, matches most of the table, or mismatches types.**
@@ -538,7 +538,7 @@ CREATE INDEX idx_devices_active ON devices (classroom_id) WHERE revoked_at IS NU
 - With **type mismatches**. I always confirm with **`EXPLAIN ANALYZE`**.
 :::
 
-### How do you use EXPLAIN ANALYZE? {mid}
+### How do you use EXPLAIN ANALYZE? {mid} {p2}
 
 :::quick
 **`EXPLAIN` shows the plan; `EXPLAIN ANALYZE` runs the query and shows real timings. Look for Seq Scans on big tables and estimate-vs-actual gaps.**
@@ -563,7 +563,7 @@ SELECT * FROM usage_events WHERE classroom_id = 4 AND started_at >= now() - inte
 
 ## Transactions & concurrency
 
-### What is ACID? {basic}
+### What is ACID? {basic} {p2}
 
 :::quick
 **Atomicity (all or nothing), Consistency (constraints always hold), Isolation (concurrent transactions don't interfere), Durability (committed data survives crashes).**
@@ -588,7 +588,7 @@ SELECT * FROM usage_events WHERE classroom_id = 4 AND started_at >= now() - inte
 - In **Digital Classroom**, each uploaded batch is saved in **one transaction**, so a crash halfway never leaves **half a batch**.
 :::
 
-### Transaction isolation levels and anomalies {adv}
+### Transaction isolation levels and anomalies {adv} {p3}
 
 :::quick
 **Read Committed (Postgres default) → Repeatable Read → Serializable: more consistency, less concurrency. Read Committed + row locks or constraints is usually enough.**
@@ -616,7 +616,7 @@ SELECT * FROM usage_events WHERE classroom_id = 4 AND started_at >= now() - inte
 - In practice, **Read Committed plus row locks or unique constraints** is usually enough.
 :::
 
-### How do you prevent race conditions, like double booking? {adv}
+### How do you prevent race conditions, like double booking? {adv} {p3}
 
 :::quick
 **Make the database decide: lock the row with `SELECT … FOR UPDATE` in a transaction, or use one conditional `UPDATE … WHERE seats_left >= n`, or a unique constraint.**
@@ -650,7 +650,7 @@ WHERE id = 7 AND seats_left >= 2;      -- 0 rows updated = not enough seats → 
 Full Node.js transaction code with `pg` is in [3 · Node: double booking](03-node-express.html#how-do-you-prevent-double-booking-race-conditions-in-an-api).
 :::
 
-### What is a deadlock? {adv}
+### What is a deadlock? {adv} {p3}
 
 :::quick
 **Two transactions each hold a lock the other needs, so both wait forever. Postgres detects it and cancels one.**
@@ -664,7 +664,7 @@ Full Node.js transaction code with `pg` is in [3 · Node: double booking](03-nod
 - And **retrying** the failed transaction in the application.
 :::
 
-### What is UPSERT (INSERT … ON CONFLICT)? {mid}
+### What is UPSERT (INSERT … ON CONFLICT)? {mid} {p2}
 
 :::quick
 **Insert a row, or do something else if it hits a unique constraint: `DO NOTHING` (ignore duplicates) or `DO UPDATE` (update the existing row).**
@@ -693,12 +693,12 @@ ON CONFLICT (classroom_id, day) DO UPDATE SET minutes = EXCLUDED.minutes;
 :::
 
 :::proj
-Your best SQL story. See Doc 9 → "How did you guarantee every record is saved exactly once?"
+Your best SQL story. See My projects → "How did you guarantee every record is saved exactly once?"
 :::
 
 ## PostgreSQL with Node.js
 
-### How do you connect from Node, and prevent SQL injection? {mid}
+### How do you connect from Node, and prevent SQL injection? {mid} {p2}
 
 :::quick
 **Use the `pg` library with a connection pool, and always parameterized queries (`$1`, `$2`), never string concatenation.**
@@ -728,7 +728,7 @@ await pool.query("SELECT * FROM users WHERE email = $1", [req.body.email]);
 `pool.query<UserRow>("SELECT id, email FROM users WHERE id = $1", [id])` types `rows` as `UserRow[]`. That type is **your promise**, not a check, so keep it in sync with the table (or let Prisma/Drizzle generate it). See [1b · TypeScript with PostgreSQL](01b-typescript.html#how-do-you-use-typescript-with-postgresql).
 :::
 
-### Transactions in Node.js with pg {mid}
+### Transactions in Node.js with pg {mid} {p2}
 
 :::quick
 **Take one client from the pool → `BEGIN` → queries → `COMMIT`; on error `ROLLBACK`; always `release()` in `finally`.**
@@ -770,7 +770,7 @@ async function withTransaction<T>(fn: (c: PoolClient) => Promise<T>): Promise<T>
 ```
 :::
 
-### Raw SQL vs ORM / query builder (Prisma, Drizzle, Knex)? {mid}
+### Raw SQL vs ORM / query builder (Prisma, Drizzle, Knex)? {mid} {p2}
 
 :::quick
 **ORM (Prisma, Sequelize): typed models, migrations, less boilerplate. Query builder (Knex, Kysely, Drizzle): SQL-like with safety. Raw SQL: full control for complex reports.**
@@ -798,7 +798,7 @@ async function withTransaction<T>(fn: (c: PoolClient) => Promise<T>): Promise<T>
 In a TypeScript team, **Prisma** or **Drizzle** are popular because the database schema becomes TypeScript types automatically: rename a column and every query that uses it gets a compile error.
 :::
 
-### How do you manage schema changes (migrations)? {mid}
+### How do you manage schema changes (migrations)? {mid} {p2}
 
 :::quick
 **Versioned migration files in Git, applied automatically on deploy; never edit production by hand. Make changes backward-compatible in steps.**
@@ -825,7 +825,7 @@ employees(id, name, salary, manager_id)        -- for the classic questions
 
 **Write your query on paper or in any SQL editor first**, then open the hints.
 
-### SQL 1: Find the second-highest salary {basic}
+### SQL 1: Find the second-highest salary {basic} {p2}
 
 :::hint
 Find the maximum salary that is less than the maximum salary.
@@ -851,7 +851,7 @@ SELECT salary FROM (
 **Explain it:** the `DENSE_RANK` version generalises to "Nth highest", and handles duplicate salaries correctly.
 :::
 
-### SQL 2: Find duplicate classroom codes {basic}
+### SQL 2: Find duplicate classroom codes {basic} {p2}
 
 :::hint
 Group by the column, then filter groups with more than one row.
@@ -867,7 +867,7 @@ HAVING COUNT(*) > 1;
 **Explain it:** `HAVING` filters after grouping. Then add a `UNIQUE` constraint so it can't happen again.
 :::
 
-### SQL 3: Classrooms that never uploaded any data {mid}
+### SQL 3: Classrooms that never uploaded any data {mid} {p2}
 
 :::hint
 You need every classroom, even those with no usage rows. Which join keeps all left rows?
@@ -891,7 +891,7 @@ WHERE NOT EXISTS (SELECT 1 FROM daily_usage u WHERE u.classroom_id = c.id);
 **Explain it:** this is the "anti-join" pattern. It's a real report: boxes that need a field visit.
 :::
 
-### SQL 4: Total minutes per school, including schools with 0 {mid}
+### SQL 4: Total minutes per school, including schools with 0 {mid} {p2}
 
 :::hint
 Start FROM `schools`, then LEFT JOIN classrooms and usage, so schools without data still appear.
@@ -913,7 +913,7 @@ ORDER BY total_minutes DESC;
 **Explain it:** with INNER JOINs, schools without data would silently disappear from the report.
 :::
 
-### SQL 5: Top 2 classrooms by minutes in each school {adv}
+### SQL 5: Top 2 classrooms by minutes in each school {adv} {p3}
 
 :::hint
 "Top N per group" is a window function problem: rank within each school.
@@ -938,7 +938,7 @@ SELECT school_id, code, total FROM ranked WHERE rn <= 2;
 **Explain it:** GROUP BY first, then a window function to rank within each school. Use `RANK` if ties should share a place.
 :::
 
-### SQL 6: Employees who earn more than their manager {mid}
+### SQL 6: Employees who earn more than their manager {mid} {p2}
 
 :::hint
 Join the `employees` table to itself: one copy for the employee, one for the manager.
@@ -954,7 +954,7 @@ WHERE e.salary > m.salary;
 **Explain it:** a classic self join. Aliases `e` and `m` make two roles of the same table.
 :::
 
-### SQL 7: Days on which a classroom was "used" (more than 10 minutes), per month {mid}
+### SQL 7: Days on which a classroom was "used" (more than 10 minutes), per month {mid} {p2}
 
 :::hint
 Filter rows with `minutes > 10`, then group by classroom and month with `date_trunc('month', day)`.
@@ -973,7 +973,7 @@ ORDER BY classroom_id, month;
 **Explain it:** this mirrors your real rule (more than 10 minutes means used). Days without a row are "awaiting data", not zero, so they're simply not counted as used.
 :::
 
-### SQL 8: Retreats with free seats in the next 30 days, cheapest first {mid}
+### SQL 8: Retreats with free seats in the next 30 days, cheapest first {mid} {p2}
 
 Uses the marketplace tables: `retreats(id, title, city, price_paise)` and `retreat_dates(id, retreat_id, starts_on, seats_left)`.
 
@@ -999,7 +999,7 @@ ORDER BY r.price_paise, next_date;
 **Explain it:** grouping by the primary key `r.id` lets you select the other `r` columns. A composite index on `retreat_dates (retreat_id, starts_on)` keeps it fast.
 :::
 
-### SQL 9: Each guest's total spend and number of confirmed bookings {mid}
+### SQL 9: Each guest's total spend and number of confirmed bookings {mid} {p2}
 
 Tables: `users(id, email)`, `bookings(id, guest_id, status)`, `payments(booking_id, amount_paise)`.
 
@@ -1027,7 +1027,7 @@ ORDER BY total_spent_rupees DESC;
 
 ## Runnable practice (JavaScript)
 
-### Practice 1: Rank within groups (like RANK() OVER PARTITION BY) {adv}
+### Practice 1: Rank within groups (like RANK() OVER PARTITION BY) {adv} {p3}
 
 `rankWithin(rows, groupKey, valueKey)` adds `rank` to each row: 1 = highest value within its group. Ties share a rank, with gaps after (like SQL `RANK`).
 
@@ -1071,7 +1071,7 @@ function rankWithin(rows, groupKey, valueKey) {
 **Explain it:** "1 + count of strictly bigger values" is exactly SQL `RANK()`: ties get the same rank, and the next rank skips.
 :::
 
-### Practice 2: Simulate INSERT … ON CONFLICT DO NOTHING {mid}
+### Practice 2: Simulate INSERT … ON CONFLICT DO NOTHING {mid} {p2}
 
 `insertBatch(table, batch)`: `table` is a `Map` keyed by `` `${deviceId}:${seq}` ``. Insert only new records and return how many were actually inserted. Sending the same batch twice must not create duplicates.
 
@@ -1115,7 +1115,7 @@ function insertBatch(table, batch) {
 **Explain it:** this is idempotency. In the real database, the unique constraint on `(device_id, seq_no)` does this check **atomically**, so even two uploads at the same moment can't both insert the same record.
 :::
 
-### Practice 3: Book seats safely (conditional update) {mid}
+### Practice 3: Book seats safely (conditional update) {mid} {p2}
 
 `bookSeats(dates, dateId, guests)`: `dates` is a `Map` of `id → { seatsLeft }`. Like `UPDATE … SET seats_left = seats_left - n WHERE id = $1 AND seats_left >= n`, reduce the seats and return `true` only if there were enough; otherwise change nothing and return `false`.
 

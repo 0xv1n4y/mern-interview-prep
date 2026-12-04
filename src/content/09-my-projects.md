@@ -1,6 +1,6 @@
 # 9 · My projects ⭐
 
-This is **the most important document**. At 3+ years, interviewers spend 30–50% of the technical round on *your* work, and a founding team (like the Kochi role) cares about it even more. Know these stories so well you could tell them half-asleep.
+This is **the most important document**. At 3+ years, interviewers spend 30–50% of the technical round on *your* work, and startups care about it even more. Know these stories so well you could tell them half-asleep.
 
 :::note
 **How to read each card:** ⚡ **Quick answer** = your 10-second version → 📖 **Explanation** and diagrams → 🎤 **Interview answer** = the full story, point by point. Say each story **out loud**, in about 2 minutes, then stop and let them ask.
@@ -12,7 +12,7 @@ This is **the most important document**. At 3+ years, interviewers spend 30–50
 
 ## How to present any project
 
-### What is the 5-step project story? {basic}
+### What is the 5-step project story? {basic} {p1}
 
 :::quick
 **Problem → My idea → Architecture → Key decisions → Result. About 2 minutes, then stop.**
@@ -32,6 +32,7 @@ flowchart LR
 |---|---|
 | VTMS | 590 classrooms · 100-point matching · reminders 1 day + 1 hour before · 69 tests · pilot in December |
 | Digital Classroom | 590 classrooms · 64 schools · 4 weeks idea to pilot · 12 releases · 80+ tests · ~70 bytes per record |
+| EMR upgrade | 4 weeks · plug-in modules, zero core changes · 2,000+ Jan Aushadhi generics · AI-drafted SOAP notes, doctor e-signs · 2 environments |
 
 :::say
 - I **lead with the problem**, not the tech stack: "classes were being missed" is more memorable than "I used React and MongoDB".
@@ -40,40 +41,37 @@ flowchart LR
 - I say **"I"** for what I did; I was the sole developer, so I own it.
 :::
 
-### Which project should you lead with for the Kochi role? {basic}
+### Which project should you lead with? (it depends on the job) {basic} {p1}
 
 :::quick
-**Digital Classroom Monitoring: Node.js + PostgreSQL, idea to pilot in 4 weeks, AI-assisted with you owning the decisions, 80+ tests.**
-**Why it matters:** it matches three of their must-haves (PostgreSQL, own features end to end, AI tools) in one story.
+**Read the job description first, then lead with the project that proves its top 2–3 must-haves: AI or health-tech → EMR; Node + PostgreSQL or startup → Digital Classroom; React or product UI → VTMS.**
+**Why it matters:** the same three projects, ordered for the company, make you sound like a perfect fit.
 :::
 
 **📖 Explanation**
 
-| Kochi job asks for | Your proof |
-|---|---|
-| Own features end to end | DCM: idea → requirements → design → build → real-device testing → pilot |
-| Node.js + PostgreSQL | DCM API: Node.js + PostgreSQL (Neon), exactly-once saves |
-| React | VTMS (React 19), TaskFlow, Snowa dashboard |
-| Use AI tools daily | DCM built with AI writing code; you decided, tested, approved |
-| Think, ask questions, make trade-offs | The "what does used mean?" rules; the one-year storage decision |
-| Testing (good to have) | 80+ tests (DCM), 69 tests (VTMS) |
-| DevOps (good to have) | Render, Neon, Vercel deployments; test vs live databases |
+| If the job asks for | Lead with | Your proof |
+|---|---|---|
+| AI / LLM features, health-tech, care-tech | **EMR upgrade** | AI-drafted SOAP notes, de-identified data, doctor e-sign, 4 weeks |
+| Node.js + PostgreSQL, owning features end to end | **Digital Classroom** | idea → pilot in 4 weeks, exactly-once saves, 80+ tests |
+| React, dashboards, matching or booking logic | **VTMS** | React 19, 100-point matching, time zones, reminders, 69 tests |
+| "Uses AI tools daily" | Digital Classroom or EMR | AI wrote code; you decided, tested and approved |
+| Testing | Digital Classroom + VTMS | 80+ and 69 automated tests |
+| DevOps / deployments | any | Render, Neon, Vercel; test vs live environments; backup before every change |
 
 :::say
-- For this role I'd lead with **Digital Classroom Monitoring**.
-- It's **Node.js and PostgreSQL**, which is their backend stack.
-- I **owned it end to end**: from the question "are classrooms actually used?" to a working pilot in **four weeks**.
-- I built it **with AI tools**, while I owned the requirements, design, testing and approvals, which is exactly how they say they work.
-- Then I'd mention **VTMS** for the **React** side and the **matching and scheduling** logic.
+- I'd pick the project that **matches your stack**. For example, for this role I'd start with **[project]** because it uses **[their must-haves]**.
+- Then I'd mention **one more project** in one line, for the other half of the stack.
+- I'd keep each story to **about two minutes** and let you pick what to go deeper on.
 :::
 
 :::warn
-**About TypeScript:** your projects are mainly JavaScript. Don't claim they're written in TypeScript unless they are. Say: *"My projects are mostly JavaScript; I use TypeScript in newer work and I'm comfortable with it."* (See [1b · TypeScript](01b-typescript.html).)
+**About TypeScript:** your projects are mainly JavaScript. Don't claim they're written in TypeScript unless they are. Say: *"My projects are mostly JavaScript; I use TypeScript in newer work and I'm comfortable with it."*
 :::
 
 ## VTMS: Virtual Teachers Management System
 
-### Walk me through VTMS. (2-minute story) {basic}
+### Walk me through VTMS. (2-minute story) {basic} {p1}
 
 :::quick
 **A MERN platform that matches volunteer teachers worldwide to rural classrooms: 100-point matching, time-zone-safe scheduling, reminders, three dashboards.**
@@ -98,7 +96,7 @@ flowchart LR
 - **Result:** role-based access, an **audit log** and **69 automated tests**; we **pilot in December**.
 :::
 
-### Draw the VTMS architecture. {mid}
+### Draw the VTMS architecture. {mid} {p2}
 
 :::quick
 **React 19 (Vercel) → Express REST API (Render) → MongoDB Atlas, plus Cloudinary for images and Nodemailer for emails.**
@@ -136,7 +134,7 @@ flowchart LR
 - "Why MongoDB?" → see the card below.
 :::
 
-### How does the 100-point matching engine work? {mid}
+### How does the 100-point matching engine work? {mid} {p1}
 
 :::quick
 **Filter out teachers who can't take the class, score the rest out of 100 on six criteria, sort, and let the school choose.**
@@ -169,7 +167,7 @@ flowchart TB
 - "Why not machine learning?" → "With pilot-sized data, transparent rules are easier to explain to schools and to debug. ML could come later, once we have outcome data such as which matches led to completed classes."
 :::
 
-### How did you handle time zones? {mid}
+### How did you handle time zones? {mid} {p2}
 
 :::quick
 **Store one standard time (UTC) plus the user's time zone; convert only when displaying.**
@@ -199,7 +197,7 @@ flowchart LR
 "What about daylight saving time?" → "Storing UTC plus an IANA zone name like `America/Los_Angeles` (not a fixed offset like −8) means DST is handled correctly by the date library."
 :::
 
-### How do reminders work (1 day and 1 hour before)? {mid}
+### How do reminders work (1 day and 1 hour before)? {mid} {p2}
 
 :::quick
 **Each booking gets two reminder times from its UTC start; a scheduled job sends due reminders and marks them "sent".**
@@ -217,7 +215,7 @@ flowchart LR
 **Adapt this:** say exactly how you schedule them in your code, for example a cron job (`node-cron`) or a queue. Mention the "sent" flag that prevents duplicates; it shows reliability thinking.
 :::
 
-### How did you secure VTMS? (RBAC, auth, audit log) {mid}
+### How did you secure VTMS? (RBAC, auth, audit log) {mid} {p2}
 
 :::quick
 **Auth middleware verifies the token → `requireRole` checks the role → handler runs → every change goes to an audit log.**
@@ -244,7 +242,7 @@ flowchart LR
 "Where do you store the token?" → be honest about your implementation. The ideal answer: an **HttpOnly, Secure** cookie, so JavaScript can't read it (protects against XSS).
 :::
 
-### What do your 69 automated tests cover? {mid}
+### What do your 69 automated tests cover? {mid} {p2}
 
 :::quick
 **The risky parts: matching score, time-zone conversion, role-based access (403 checks) and the booking flow.**
@@ -261,7 +259,7 @@ flowchart LR
 **Adapt this:** open your test folder and note the framework (Jest or Vitest, Supertest for APIs) and 3 concrete test names you can quote.
 :::
 
-### Why MongoDB for VTMS and not SQL? {mid}
+### Why MongoDB for VTMS and not SQL? {mid} {p2}
 
 :::quick
 **Teacher profiles are flexible and nested (subjects, languages, weekly slots), which fit documents. For strict, related data, you chose PostgreSQL in Digital Classroom.**
@@ -276,7 +274,7 @@ flowchart LR
 - So I **pick the database based on the shape of the data**.
 :::
 
-### What was the hardest problem in VTMS, and what would you improve? {mid}
+### What was the hardest problem in VTMS, and what would you improve? {mid} {p2}
 
 :::quick
 **Hardest: time (time zones, recurring series, reminders). Next: automatic meeting links, a teacher mobile app, Telugu/Hindi, and tuning matching with real outcomes.**
@@ -292,11 +290,11 @@ flowchart LR
 
 ## Digital Classroom Utilization Monitoring
 
-### Walk me through Digital Classroom Monitoring. (2-minute story) {basic}
+### Walk me through Digital Classroom Monitoring. (2-minute story) {basic} {p1}
 
 :::quick
 **590 classrooms couldn't prove they were used. You built an offline Android app on each TV box, a Node.js + PostgreSQL API that saves every record exactly once, and a dashboard, from idea to pilot in 4 weeks.**
-**Why it matters:** your strongest story for the Kochi role.
+**Why it matters:** your strongest Node.js + PostgreSQL story.
 :::
 
 **📖 Explanation**
@@ -320,7 +318,7 @@ flowchart LR
 - **Result:** **12 tested releases** and **over 80 automated tests**; next is a **two-school pilot**.
 :::
 
-### Draw the Digital Classroom architecture. {mid}
+### Draw the Digital Classroom architecture. {mid} {p2}
 
 :::quick
 **Android app (SQLite, offline) → HTTPS + device key, twice a day → Node.js API → PostgreSQL (Neon) ← Trust dashboard.**
@@ -348,7 +346,7 @@ flowchart LR
 - The **Trust dashboard** reads from the same API: calendars, online status and reports.
 :::
 
-### How did you guarantee "every record is saved exactly once"? {adv}
+### How did you guarantee "every record is saved exactly once"? {adv} {p1}
 
 :::quick
 **Each record has a unique key (device + sequence number), PostgreSQL has a unique constraint on it, and inserts use `ON CONFLICT DO NOTHING`, so a retried batch never doubles totals.**
@@ -390,7 +388,7 @@ sequenceDiagram
 "Why not just check whether a record exists before inserting?" → "Check-then-insert has a race condition when two requests arrive together. A database unique constraint is atomic and always correct."
 :::
 
-### Why PostgreSQL here instead of MongoDB? {mid}
+### Why PostgreSQL here instead of MongoDB? {mid} {p2}
 
 :::quick
 **Very structured, related data (schools → classrooms → devices → events) with a hard no-duplicates rule. PostgreSQL enforces that with constraints and transactions.**
@@ -405,7 +403,7 @@ sequenceDiagram
 - For VTMS's **flexible profile data**, MongoDB was the better fit.
 :::
 
-### What do "used" and "missing data" mean? Why do these rules matter? {mid}
+### What do "used" and "missing data" mean? Why do these rules matter? {mid} {p2}
 
 :::quick
 **Used = more than 10 minutes of approved learning apps in a day (counted up to the school's target). Missing data shows as "awaiting data", never zero.**
@@ -421,10 +419,10 @@ sequenceDiagram
 :::
 
 :::proj
-This is a great answer to "Tell me about a time you made a product decision", and to the Kochi job's "think, ask the right questions, make trade-offs".
+This is a great answer to "Tell me about a time you made a product decision", and to "how do you make trade-offs?".
 :::
 
-### How does replacing a broken box keep the classroom's history? {mid}
+### How does replacing a broken box keep the classroom's history? {mid} {p2}
 
 :::quick
 **The classroom and the device are separate. A one-time pairing code (valid 24 hours) links a new box; the old key is revoked; history stays with the classroom.**
@@ -439,7 +437,7 @@ This is a great answer to "Tell me about a time you made a product decision", an
 - All uploaded history **stays attached to the classroom**, not the hardware.
 :::
 
-### How did you decide to keep a year of records on the box? {mid}
+### How did you decide to keep a year of records on the box? {mid} {p2}
 
 :::quick
 **Measured instead of guessed: ~70 bytes per record → ~56 MB a year, under 1% of free space. Keep a year; never delete unconfirmed records.**
@@ -462,11 +460,11 @@ This is a great answer to "Tell me about a time you made a product decision", an
 - I wrote it up as a **one-page decision note** before changing the app.
 :::
 
-### You built this with AI tools. What exactly did YOU do? {mid}
+### You built this with AI tools. What exactly did YOU do? {mid} {p1}
 
 :::quick
 **AI wrote much of the code and tests; you decided what to build, wrote the requirements, set the rules, tested every release on a real box and approved it.**
-**Why it matters:** the Kochi job wants AI tools as a core part of the workflow. Say this confidently.
+**Why it matters:** most companies now expect AI tools in your daily workflow. Say this confidently.
 :::
 
 **📖 Explanation**
@@ -491,9 +489,185 @@ This is a great answer to "Tell me about a time you made a product decision", an
 Don't sound defensive or say "AI did it all". Make sure you **can** explain the key code paths: the upload endpoint, the duplicate handling and the daily usage calculation. Read through them once before each interview.
 :::
 
+## EMR upgrade: OpenEMR + AI-drafted notes
+
+### Walk me through the EMR upgrade. (2-minute story) {basic} {p1}
+
+:::quick
+**The Trust's hospital ran a plain OpenEMR → you upgraded it in 4 weeks as plug-in modules, with zero changes to OpenEMR's core → guided reception, nurse and doctor screens, AI-drafted notes the doctor signs, Indian medicines and guidelines, video consultation.**
+**Why it matters:** your best **AI + health-tech** story. AI and health-tech roles will ask about it first.
+:::
+
+**📖 Explanation (in simple words)**
+
+An **EMR** (electronic medical record) is the hospital's software for patient records: registration, vitals, the doctor's notes and prescriptions. **OpenEMR** is a free, open-source EMR used worldwide. Out of the box it is generic and hard for a small Indian clinic, so I added what the clinic needed **on top of it**, without editing OpenEMR's own code.
+
+```mermaid
+flowchart LR
+  R["Reception<br/>register patient"] --> N["Nurse<br/>vitals, BP, BMI"]
+  N --> V["Video call<br/>nurse to doctor"]
+  N --> D["Doctor<br/>AI-drafted note"]
+  V --> D
+  D --> S["Doctor reviews<br/>and e-signs"]
+  S --> P["Case sheet<br/>+ generic medicines<br/>in the patient's language"]
+```
+
+| What I added | Why it helps |
+|---|---|
+| **Guided workflows** for reception, nurse and doctor | each person sees only their next step, so fewer mistakes |
+| **AI-drafted SOAP notes** from de-identified data | saves the doctor typing time; the doctor reviews and **e-signs** |
+| **Indian medicine search** with **2,000+ Jan Aushadhi generics** | doctors can prescribe cheap generic medicines quickly |
+| **Indian guidelines** for BP, BMI and diabetes | readings are flagged using Indian cut-offs, not foreign ones |
+| **Translated case sheets** | patients get the summary in their own language |
+| **Nurse-to-doctor video consultation** | a nurse in the field can connect the patient to a remote doctor |
+| **Two environments** + **a backup before every change** | nothing is tried first on the live hospital system |
+
+:::say
+- **Problem:** the Trust's hospital used **OpenEMR**, but it was **generic and hard to use** for a small Indian clinic: long forms, foreign guidelines, no Indian medicine list.
+- **My idea:** instead of rewriting or forking the EMR, I **upgraded it in four weeks** as **plug-in modules**, with **zero changes to OpenEMR's core code**, so future OpenEMR updates stay safe.
+- **What it does:** **guided screens** for reception, nurse and doctor; **AI-drafted SOAP notes** created from **de-identified** data, which the **doctor reviews and e-signs**; an **Indian medicine search** with **over 2,000 Jan Aushadhi generics**; **Indian BP, BMI and diabetes guidelines**; **translated case sheets**; and **nurse-to-doctor video consultation**.
+- **Safety:** I worked with **two environments**, test and live, and took **a backup before every change**.
+- **Result:** the clinic got a workflow that fits Indian practice, and doctors spend less time typing. I learned how to add **AI to a sensitive system safely**: AI suggests, the doctor decides.
+:::
+
+:::note
+**Adapt this:** before the interview, check the exact details you'll be asked next: which **AI model or API** drafts the notes, where the system is **hosted**, how many **modules** you built, and **one real bug** you fixed. Say only what you can explain.
+:::
+
+### Why plug-in modules instead of changing OpenEMR's code? {mid} {p1}
+
+:::quick
+**OpenEMR releases updates and security fixes; if you edit its core, every update breaks your changes. Modules sit on top, so you can update OpenEMR and keep your features.**
+**Why it matters:** shows you think about maintenance, not just about shipping.
+:::
+
+**📖 Explanation**
+
+Think of OpenEMR as a **phone** and the modules as **apps**. You install apps; you don't rewrite the phone's operating system. When the phone updates, your apps keep working.
+
+| | Edit the core | Plug-in modules (what I did) |
+|---|---|---|
+| OpenEMR updates and security fixes | painful: merge conflicts every time | easy: core stays untouched |
+| Risk of breaking existing screens | high | low, changes are isolated |
+| Turning a feature off | hard | disable the module |
+
+:::say
+- OpenEMR gets **regular updates and security fixes**. If I edit its **core files**, every update becomes a **painful merge**, and the hospital ends up stuck on an old, unsafe version.
+- So I built everything as **modules** that **plug into OpenEMR's extension points**, with **zero core changes**.
+- That keeps upgrades **safe**, keeps my changes **isolated**, and lets us **switch a feature off** without touching the rest.
+:::
+
+### How do the AI-drafted SOAP notes work, and how do you keep patient data safe? {mid} {p1}
+
+:::quick
+**Visit data → remove anything that identifies the patient → send only that to the AI → AI drafts a SOAP note → the doctor edits, approves and e-signs. AI never makes the final decision.**
+**Why it matters:** the most-asked AI question for health-tech: "how do you use an LLM with sensitive data?"
+:::
+
+**📖 Explanation**
+
+**SOAP** is the standard format for a doctor's note:
+- **S**ubjective: what the patient says ("headache for 3 days").
+- **O**bjective: what is measured (BP, temperature, weight).
+- **A**ssessment: what the doctor thinks it is.
+- **P**lan: medicines, tests and follow-up.
+
+```mermaid
+flowchart LR
+  A["Visit data<br/>complaints + vitals"] --> B["De-identify<br/>remove name, phone,<br/>address, IDs"]
+  B --> C["AI model<br/>drafts SOAP note"]
+  C --> D["Doctor<br/>edits and approves"]
+  D --> E["E-sign<br/>saved to the record"]
+```
+
+:::say
+- At the end of a visit, the system collects the **complaints and vitals** the nurse and doctor entered.
+- Before anything goes to the AI, it is **de-identified**: no name, phone number, address or ID numbers leave the system.
+- The AI returns a **draft SOAP note**: subjective, objective, assessment and plan.
+- The **doctor reviews, edits and e-signs** it. Nothing is saved as final without the doctor's signature.
+- So **AI saves typing time**, but the **doctor stays responsible** for every word. That's the rule I follow for AI in healthcare: **AI suggests, a human decides**.
+:::
+
+:::tip
+**Follow-ups to expect:** "What if the AI is wrong?" → *the doctor must review and sign; the draft is clearly marked as a draft.* "Why de-identify?" → *patient privacy and data-protection law (India's DPDP Act); the AI provider never sees who the patient is.*
+:::
+
+### What is de-identification, and how is it different from encryption? {mid} {p2}
+
+:::quick
+**De-identification removes the details that say who the patient is (name, phone, address, IDs). Encryption scrambles data so only someone with the key can read it. You use both.**
+**Why it matters:** a common follow-up to any AI + health data story.
+:::
+
+:::say
+- **De-identification** means **removing personal identifiers** like name, phone number, address and ID numbers, so the remaining medical data **can't be linked to a person**.
+- **Encryption** means **scrambling** the data so only someone with the **key** can read it; the data still contains the identity.
+- For the AI notes, I **de-identify before sending** anything outside, and the connection is **encrypted with HTTPS**.
+:::
+
+### How did you make the EMR fit Indian clinics? {mid} {p2}
+
+:::quick
+**Jan Aushadhi generic medicine search (2,000+), Indian BP, BMI and diabetes cut-offs, and case sheets translated into the patient's language.**
+**Why it matters:** shows you build for the real users, not just the spec.
+:::
+
+:::say
+- **Medicines:** I added a search over **more than 2,000 Jan Aushadhi generic medicines**, the low-cost government generics, so doctors can prescribe **affordable** options quickly.
+- **Guidelines:** readings like **BP, BMI and blood sugar** are checked against **Indian guidelines**. For example, Indian BMI cut-offs for overweight are **lower** than the Western ones.
+- **Language:** the **case sheet** given to the patient is **translated**, so they can read their own diagnosis and instructions.
+- The point: the software should match **how this clinic actually works**.
+:::
+
+### How does the nurse-to-doctor video consultation work? {mid} {p2}
+
+:::quick
+**The nurse records vitals with the patient, starts a video call with a remote doctor from the patient's record, and the doctor completes the note and prescription in the same system.**
+**Why it matters:** telemedicine is a big part of rural health-tech.
+:::
+
+:::say
+- In rural clinics a **doctor isn't always present**, but a **nurse** is.
+- The nurse registers the patient, records **vitals**, and starts a **video consultation** with a doctor **from the patient's record**.
+- The doctor sees the vitals and history, talks to the patient, and finishes the **SOAP note and prescription** in the same EMR.
+- So the patient gets a **doctor's consultation** without travelling to the city.
+:::
+
+:::note
+**Adapt this:** know which **video tool or library** you used and how the call is linked to the patient's record before you say more than this.
+:::
+
+### How did you avoid breaking a live hospital system? {mid} {p1}
+
+:::quick
+**Two environments (test and live), every change tried on test first, a backup before every change, and modules that can be switched off.**
+**Why it matters:** "how do you deploy safely?" is asked in every project deep dive.
+:::
+
+:::say
+- I kept **two environments**: a **test** copy and the **live** hospital system.
+- Every change went to **test first**; I checked the full reception → nurse → doctor flow there.
+- Before **every change to live**, I took a **backup**, so we could **restore quickly** if something went wrong.
+- And because everything is a **module**, a broken feature can be **switched off** without taking the whole EMR down.
+:::
+
+### What are the risks of AI in healthcare, and what would you improve next? {adv} {p2}
+
+:::quick
+**Risks: wrong drafts (hallucinations), privacy, and doctors trusting the draft too much. Controls: de-identification, mandatory doctor review and e-sign, audit trail. Next: measure how much doctors edit the drafts.**
+**Why it matters:** shows mature, responsible AI thinking.
+:::
+
+:::say
+- **Wrong output:** an AI can write something that sounds right but isn't. That's why the doctor **must review and sign**.
+- **Privacy:** patient data must not leak. That's why only **de-identified** data goes to the AI.
+- **Over-trust:** busy doctors may sign without reading. Next I'd **track how much each draft is edited** and show the draft clearly as a draft.
+- I'd also add **evaluation**: compare AI drafts with the final signed notes to see where the AI is weak.
+:::
+
 ## TaskFlow (personal project)
 
-### Walk me through TaskFlow. {basic}
+### Walk me through TaskFlow. {basic} {p2}
 
 :::quick
 **A full-stack task manager with productivity analytics (heatmaps, weekly charts, streaks), built with React + Redux Toolkit and Node + Express + MongoDB, with production touches like optimistic updates and rate limiting.**
@@ -508,7 +682,7 @@ Don't sound defensive or say "AI did it all". Make sure you **can** explain the 
 - It's **live on Vercel and Render**.
 :::
 
-### What are optimistic updates, and how did you roll back on failure? {mid}
+### What are optimistic updates, and how did you roll back on failure? {mid} {p2}
 
 :::quick
 **Update the screen immediately, keep a copy of the old state, call the API, and restore the copy with an error message if it fails.**
@@ -540,7 +714,7 @@ sequenceDiagram
 - It's a trade-off: **better perceived speed**, with a bit more code for failures.
 :::
 
-### Why compound indexes, rate limiting and Helmet in TaskFlow? {mid}
+### Why compound indexes, rate limiting and Helmet in TaskFlow? {mid} {p2}
 
 :::quick
 **Compound index (user + date) for fast analytics queries; rate limit (300 requests / 15 min) against abuse; Helmet for security headers; CORS limited to your frontend.**
@@ -556,7 +730,7 @@ sequenceDiagram
 
 ## Other projects and experience (short answers)
 
-### Real-time chat: how does Socket.io work? {mid}
+### Real-time chat: how does Socket.io work? {mid} {p2}
 
 :::quick
 **Socket.io keeps a two-way WebSocket open; each chat is a room; messages are saved to MongoDB and emitted to the room; the JWT is verified in the handshake.**
@@ -584,7 +758,7 @@ flowchart LR
 "How would you scale chat across multiple servers?" → "Use the Socket.io Redis adapter so servers share room events, with sticky sessions on the load balancer."
 :::
 
-### Snowa Technologies: what did you build there? {basic}
+### Snowa Technologies: what did you build there? {basic} {p2}
 
 :::quick
 **A complete full-stack dashboard application: 20+ responsive React/Redux/Material-UI pages, 15+ Node/Express APIs, and the MongoDB data layer (schema design, aggregation pipelines, indexes).**
@@ -603,30 +777,13 @@ flowchart LR
 **Adapt this:** have one concrete example ready: one specific dashboard page, what data it showed, and one bug or performance problem you fixed there. (These claims match your resume, so be ready to go one level deeper on any of them.)
 :::
 
-### Healthcare work: what did you do with OpenEMR and the new EMR? {basic}
-
-:::quick
-**Minor OpenEMR customisations for telemedicine workflows; now involved in the Trust's own early-stage EMR. Keep it short.**
-**Why it matters:** avoid overclaiming; steer back to shipped products.
-:::
-
-:::say
-- Earlier I made some **minor customisations to OpenEMR**, an open-source medical records system, to support **telemedicine workflows**.
-- Now the Trust is planning **its own EMR**, and I'm involved in that work.
-- It's **early-stage**, so I'd rather talk in detail about the **products I've already shipped**.
-:::
-
-:::warn
-Keep this answer short and modest. Don't claim clinic numbers or performance improvements here.
-:::
-
 ## Cross-questions they'll ask about any project
 
-### What was your role? Did you work in a team? {basic}
+### What was your role? Did you work in a team? {basic} {p2}
 
 :::quick
 **Sole developer at the Trust (requirements to deployment); team member at Snowa with code reviews.**
-**Why it matters:** founders want both: independent ownership and team habits.
+**Why it matters:** companies want both: independent ownership and team habits.
 :::
 
 :::say
@@ -635,7 +792,7 @@ Keep this answer short and modest. Don't claim clinic numbers or performance imp
 - At **Snowa** I worked **within a team**, building dashboard pages and APIs, with **code reviews**.
 :::
 
-### What would you do differently if you started again? {mid}
+### What would you do differently if you started again? {mid} {p2}
 
 :::quick
 **Write a short design note before every major feature, and set up tests and CI from day one.**
@@ -648,11 +805,11 @@ Keep this answer short and modest. Don't claim clinic numbers or performance imp
 - I'd also set up **automated tests and CI from day one**, instead of adding most tests later.
 :::
 
-### How do you deploy, and how do you handle environment variables? {basic}
+### How do you deploy, and how do you handle environment variables? {basic} {p2}
 
 :::quick
 **Frontends on Vercel, APIs on Render, databases on Atlas/Neon; auto-deploy from GitHub; secrets only in platform environment variables.**
-**Why it matters:** DevOps is a "good to have" for the Kochi role.
+**Why it matters:** DevOps is a "good to have" in most full-stack job descriptions.
 :::
 
 :::say
@@ -662,7 +819,7 @@ Keep this answer short and modest. Don't claim clinic numbers or performance imp
 - I **check logs** on Render and **test the deployed version** before announcing a release.
 :::
 
-### How do you test and debug production issues? {mid}
+### How do you test and debug production issues? {mid} {p2}
 
 :::quick
 **Reproduce → check logs and the failing request → write a failing test → fix → keep the test.**

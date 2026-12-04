@@ -22,7 +22,7 @@ The most-asked React interview questions, explained simply: short answer, everyd
 
 ## React basics
 
-### What is React and why is it used? {basic} {star}
+### What is React and why is it used? {basic} {star} {p1}
 
 :::quick
 React is a JavaScript **library** (made by Meta) for building user interfaces using **reusable components**. It updates the screen efficiently when data changes.
@@ -46,7 +46,7 @@ Like LEGO blocks: you build small pieces (button, card, navbar) once and combine
 - I used it to build three dashboards (teacher, school, admin) in my VTMS project.
 :::
 
-### What is the Virtual DOM? {basic} {star}
+### What is the Virtual DOM? {basic} {star} {p1}
 
 :::quick
 A lightweight copy of the real DOM kept in memory. When state changes, React builds a new virtual DOM, compares it with the old one (**diffing**), and updates **only the parts that changed** in the real DOM (**reconciliation**).
@@ -60,7 +60,7 @@ Before repainting a room, you compare a photo of the old room with the new desig
 - Updating the real DOM is slow, so React compares virtual DOM trees and applies only the minimum changes.
 :::
 
-### What is JSX? {basic} {star}
+### What is JSX? {basic} {star} {p2}
 
 :::quick
 JSX lets you write HTML-like code inside JavaScript. It is converted into `React.createElement()` calls. Use `{ }` to put JavaScript values inside.
@@ -84,7 +84,7 @@ function Welcome() {
 }
 ```
 
-### What is a component? Functional vs class components {basic}
+### What is a component? Functional vs class components {basic} {p2}
 
 :::quick
 A component is a function that returns JSX. Today we use **functional components with hooks**. Class components are the older style using `this.state` and lifecycle methods.
@@ -102,7 +102,7 @@ class GreetingOld extends React.Component {
 }
 ```
 
-### What is the difference between props and state? {basic} {star}
+### What is the difference between props and state? {basic} {star} {p1}
 
 :::quick
 **Props** are inputs from the parent: read-only. **State** is the component's own data: it can change, and changing it re-renders the component.
@@ -131,7 +131,7 @@ function Counter({ title }) {           // title = prop (from parent)
 - State is owned by a component; updating it with the setter re-renders the component.
 :::
 
-### Why do we need keys in lists? {basic} {star}
+### Why do we need keys in lists? {basic} {star} {p1}
 
 :::quick
 Keys help React identify each list item between renders. Use a **unique, stable id**. Don't use the array index if the list can be reordered, filtered or have items added/removed: React may attach the wrong data to the wrong item.
@@ -155,7 +155,7 @@ Like roll numbers in a class: if students change seats, the teacher still knows 
 Using `Math.random()` as a key. It changes every render, so React recreates every item.
 :::
 
-### What is conditional rendering? {basic}
+### What is conditional rendering? {basic} {p2}
 
 ```js
 {isLoading && <Spinner />}
@@ -173,7 +173,7 @@ Using `Math.random()` as a key. It changes every render, so React recreates ever
 Hooks are the most-asked React topic. Know `useState` and `useEffect` very well.
 :::
 
-### What are hooks? What are the rules of hooks? {basic} {star}
+### What are hooks? What are the rules of hooks? {basic} {star} {p1}
 
 :::quick
 Hooks are functions starting with `use` that let functional components use React features like state and side effects. **Rules:** (1) call hooks only at the **top level** (not inside if/loops), (2) call them only inside **React components or custom hooks**.
@@ -188,7 +188,7 @@ Hooks are like plug points in a wall: they give your component access to React's
 - Common hooks: `useState`, `useEffect`, `useContext`, `useRef`, `useMemo`, `useCallback`, `useReducer`.
 - React tracks hooks by their **order**, which is why they can't be inside conditions.
 
-### Explain useState {basic} {star}
+### Explain useState {basic} {star} {p1}
 
 :::quick
 `useState` adds state to a component. It returns the current value and a function to update it. Updating state re-renders the component.
@@ -218,7 +218,7 @@ setTodos(prev => [...prev, newTodo]);
 Changing state directly (`user.city = "Vizag"`). React won't notice and won't re-render.
 :::
 
-### Why does state not update immediately after setState? {mid}
+### Why does state not update immediately after setState? {mid} {p1}
 
 :::quick
 State updates are **scheduled**, not instant. React batches them and re-renders later, so the variable still has the old value in the current function run.
@@ -234,7 +234,7 @@ function handleClick() {
 // Fix: setCount(c => c + 1); setCount(c => c + 1);  → 2
 ```
 
-### Explain useEffect and its dependency array {basic} {star}
+### Explain useEffect and its dependency array {basic} {star} {p1}
 
 :::quick
 `useEffect` runs **side effects** (API calls, timers, subscriptions) **after** the component renders. The dependency array decides **when** it runs again. The function you return is the **cleanup**.
@@ -273,7 +273,7 @@ useEffect(() => {
 Updating state inside useEffect without a dependency array causes an **infinite loop** (render → effect → setState → render…).
 :::
 
-### What is useRef? {basic}
+### What is useRef? {basic} {p2}
 
 :::quick
 `useRef` stores a value that **survives re-renders but does not cause a re-render** when it changes. Most used to access a DOM element directly (e.g. focus an input).
@@ -291,7 +291,7 @@ function SearchBox() {
 }
 ```
 
-### useMemo vs useCallback vs React.memo {mid} {star}
+### useMemo vs useCallback vs React.memo {mid} {star} {p1}
 
 :::quick
 `useMemo` remembers a **calculated value**. `useCallback` remembers a **function**. `React.memo` remembers a **component** and skips re-rendering it if its props didn't change.
@@ -319,7 +319,7 @@ const ItemRow = React.memo(function ItemRow({ item, onDelete }) {
 - I use them only when there is a real performance problem, measured with the React Profiler.
 :::
 
-### What is a custom hook? {mid} {star}
+### What is a custom hook? {mid} {star} {p1}
 
 :::quick
 A custom hook is your own function starting with `use` that reuses **logic** (state + effects) across components. Example: `useFetch`, `useLocalStorage`, `useDebounce`.
@@ -353,7 +353,7 @@ const { data: users, loading, error } = useFetch('/api/users');
 
 ## Data flow and state management
 
-### What is lifting state up and prop drilling? {basic} {star}
+### What is lifting state up and prop drilling? {basic} {star} {p2}
 
 :::quick
 **Lifting state up:** when two siblings need the same data, move the state to their common parent and pass it down. **Prop drilling:** passing props through many middle components that don't use them. Fix it with **Context** or a state library.
@@ -375,7 +375,7 @@ function Parent() {
 }
 ```
 
-### What is the Context API? {basic} {star}
+### What is the Context API? {basic} {star} {p1}
 
 :::quick
 Context shares data (like the logged-in user, theme or language) with **any component in the tree** without passing props through every level.
@@ -404,7 +404,7 @@ function Navbar() {
 - For data that changes very often, Context can cause many re-renders, so I'd use Redux or Zustand there.
 :::
 
-### What is Redux? When do you need it? {mid} {star}
+### What is Redux? When do you need it? {mid} {star} {p2}
 
 :::quick
 Redux is a library that keeps app-wide state in **one central store**. Components **dispatch actions**; **reducers** create the new state. Use **Redux Toolkit** today. You need it when many components share and update complex data.
@@ -438,7 +438,7 @@ dispatch(addItem({ id: 1, name: 'Shoes' }));
 - For small apps, useState and Context are enough.
 :::
 
-### What are controlled and uncontrolled components? {basic} {star}
+### What are controlled and uncontrolled components? {basic} {star} {p1}
 
 :::quick
 **Controlled:** React state holds the input value (`value` + `onChange`). **Uncontrolled:** the DOM holds the value and you read it with a `ref` when needed. Controlled is more common because you can validate as the user types.
@@ -471,7 +471,7 @@ function QuickForm() {
 
 ## API calls, routing and real apps
 
-### How do you call an API in React? {basic} {star}
+### How do you call an API in React? {basic} {star} {p1}
 
 :::quick
 Call it inside `useEffect` (or an event handler), store the result in state, and always handle **loading**, **error** and **empty** states.
@@ -514,7 +514,7 @@ function Users() {
 Mention **React Query (TanStack Query)**: it handles caching, loading and refetching automatically.
 :::
 
-### How does routing work in React (React Router)? {basic}
+### How does routing work in React (React Router)? {basic} {p2}
 
 :::quick
 React Router shows different components for different URLs **without reloading the page**. Use `Routes`/`Route` to define pages, `Link` to navigate, `useParams` to read URL values, `useNavigate` to move in code.
@@ -538,7 +538,7 @@ function UserDetail() {
 }
 ```
 
-### How do you create a protected (private) route? {mid}
+### How do you create a protected (private) route? {mid} {p2}
 
 :::quick
 Wrap the page in a component that checks if the user is logged in; if not, redirect to login.
@@ -557,7 +557,7 @@ function PrivateRoute({ children }) {
 Always say: **the server must also check permissions.** Frontend checks are only for user experience, not security.
 :::
 
-### What is an Error Boundary? {mid}
+### What is an Error Boundary? {mid} {p2}
 
 :::quick
 A component that catches JavaScript errors in its children and shows a fallback UI instead of a blank white screen. (It must be a class component, or use the `react-error-boundary` library.)
@@ -565,13 +565,13 @@ A component that catches JavaScript errors in its children and shows a fallback 
 
 ## Performance
 
-### When does a component re-render? {mid}
+### When does a component re-render? {mid} {p1}
 
 :::quick
 When (1) its **state** changes, (2) its **parent re-renders**, or (3) a **context** it uses changes.
 :::
 
-### How do you improve React app performance? {mid} {star}
+### How do you improve React app performance? {mid} {star} {p1}
 
 :::quick
 Avoid unnecessary re-renders, load code only when needed, and don't render huge lists at once.
@@ -600,7 +600,7 @@ const Reports = React.lazy(() => import('./Reports'));
 - Common fixes: memoisation, lazy loading routes, paginating long lists and debouncing inputs.
 :::
 
-### What is the difference between React and Next.js? {basic}
+### What is the difference between React and Next.js? {basic} {p2}
 
 :::quick
 React is a UI library (runs in the browser). **Next.js** is a framework built on React that adds **server-side rendering**, file-based routing and API routes. This gives better SEO and a faster first load.

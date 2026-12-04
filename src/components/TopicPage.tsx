@@ -24,13 +24,16 @@ export function TopicPage({ info, group, anchor }: { info: PageInfo; group: stri
   const hasQuestions = all.length > 0
   const done = all.filter((q) => store.get(doneKey(info.slug, q.id)) === '1').length
   const stars = all.filter((q) => q.star).length
+  const p1 = all.filter((q) => q.priority === 'p1').length
+  const hasPriority = all.some((q) => q.priority)
 
   const [filter, setFilter] = useState<'all' | 'star' | 'todo'>('all')
   const [level, setLevel] = useState('any')
+  const [prio, setPrio] = useState('any')
   const [open, setOpen] = useState<string[]>([])
 
   // Reset when switching pages; open + scroll to a linked question or section.
-  useEffect(() => { setFilter('all'); setLevel('any'); setOpen([]) }, [info.slug])
+  useEffect(() => { setFilter('all'); setLevel('any'); setPrio('any'); setOpen([]) }, [info.slug])
   useEffect(() => {
     if (!anchor) { window.scrollTo({ top: 0 }); return }
     if (all.some((q) => q.id === anchor)) setOpen((o) => (o.includes(anchor) ? o : [...o, anchor]))
@@ -40,7 +43,8 @@ export function TopicPage({ info, group, anchor }: { info: PageInfo; group: stri
 
   const visible = useMemo(() => (q: (typeof all)[number]) =>
     (filter === 'all' || (filter === 'star' ? q.star : store.get(doneKey(info.slug, q.id)) !== '1'))
-    && (level === 'any' || q.level === level), [filter, level, info.slug])
+    && (level === 'any' || q.level === level)
+    && (prio === 'any' || (prio === 'p12' ? q.priority === 'p1' || q.priority === 'p2' : q.priority === prio)), [filter, level, prio, info.slug])
 
   let n = 0
   const numbers = new Map(all.map((q) => [q.id, ++n]))
@@ -55,7 +59,7 @@ export function TopicPage({ info, group, anchor }: { info: PageInfo; group: stri
       {hasQuestions && (
         <div className="mt-6 rounded-xl border border-border/70 bg-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="text-muted-foreground"><span className="font-medium text-foreground">{all.length}</span> questions{stars > 0 && <> · <Star className="inline size-3.5 -translate-y-px fill-amber-400 text-amber-400" /> <span className="font-medium text-foreground">{stars}</span> must-ask</>}</span>
+            <span className="text-muted-foreground"><span className="font-medium text-foreground">{all.length}</span> questions{stars > 0 && <> · <Star className="inline size-3.5 -translate-y-px fill-amber-400 text-amber-400" /> <span className="font-medium text-foreground">{stars}</span> must-ask</>}{p1 > 0 && <> · <span className="font-medium text-rose-600 dark:text-rose-400">{p1}</span> P1</>}</span>
             <span className="tabular-nums text-muted-foreground">{done}/{all.length} done</span>
           </div>
           <Progress value={all.length ? (done / all.length) * 100 : 0} className="mt-3 h-1.5" />
@@ -78,6 +82,18 @@ export function TopicPage({ info, group, anchor }: { info: PageInfo; group: stri
               <SelectItem value="adv">Advanced</SelectItem>
             </SelectContent>
           </Select>
+          {hasPriority && (
+            <Select value={prio} onValueChange={setPrio}>
+              <SelectTrigger size="sm" className="w-40" aria-label="Priority"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="any">All priorities</SelectItem>
+                <SelectItem value="p1">P1: must know</SelectItem>
+                <SelectItem value="p12">P1 + P2</SelectItem>
+                <SelectItem value="p2">P2: often asked</SelectItem>
+                <SelectItem value="p3">P3: if time</SelectItem>
+              </SelectContent>
+            </Select>
+          )}
           <div className="flex-1" />
           <Button variant="ghost" size="sm" onClick={() => setOpen((o) => (o.length ? [] : all.filter(visible).map((q) => q.id)))}>
             <ChevronsUpDown /> {open.length ? 'Collapse all' : 'Expand all'}

@@ -2,16 +2,18 @@
 // Authoring syntax (unchanged from the old site):
 //   # Title                         page title; text before the first ## is the intro
 //   ## Section                      section heading
-//   ### Question {basic|mid|adv} {star}   question
+//   ### Question {basic|mid|adv} {star} {p1|p2|p3}   question (tags in any order)
 //   :::quick / :::simple / :::say / :::warn / :::tip / :::hint2 / :::note / :::proj / :::ts / :::output … :::
 //   :::practice (```js starter``` + ```js tests```) ::: then :::hint … ::: and :::solution … :::
 
 export type Level = 'basic' | 'mid' | 'adv' | ''
+/** p1 = asked in most interviews, p2 = often asked at 3+ years, p3 = only if you have time. */
+export type Priority = 'p1' | 'p2' | 'p3' | ''
 export type Block =
   | { kind: 'md'; md: string }
   | { kind: 'box'; type: string; md: string }
   | { kind: 'practice'; starter: string; tests: string; hints: string[]; solution: string }
-export type Question = { id: string; title: string; level: Level; star: boolean; blocks: Block[]; text: string }
+export type Question = { id: string; title: string; level: Level; star: boolean; priority: Priority; blocks: Block[]; text: string }
 export type Section = { id: string; title: string; intro: Block[]; questions: Question[] }
 export type Page = { title: string; intro: string; sections: Section[] }
 
@@ -87,11 +89,17 @@ export function parsePage(md: string): Page {
   }
   for (const s of raw) {
     const questions: Question[] = s.qs.map((q) => {
-      let head = q.head, level: Level = '', star = false
-      const st = head.match(/\s*\{star\}\s*$/); if (st) { star = true; head = head.replace(st[0], '') }
-      const lv = head.match(/\s*\{(basic|mid|adv)\}\s*$/); if (lv) { level = lv[1] as Level; head = head.replace(lv[0], '') }
+      let head = q.head, level: Level = '', star = false, priority: Priority = ''
+      // Trailing tags such as {mid} {star} {p1}, in any order.
+      const TAG = /\s*\{(basic|mid|adv|star|p1|p2|p3)\}\s*$/
+      for (let m = head.match(TAG); m; m = head.match(TAG)) {
+        if (m[1] === 'star') star = true
+        else if (m[1][0] === 'p') priority = m[1] as Priority
+        else level = m[1] as Level
+        head = head.slice(0, head.length - m[0].length)
+      }
       const body = q.lines.join('\n')
-      return { id: slug(head), title: head.trim(), level, star, blocks: toBlocks(body), text: plain(body) }
+      return { id: slug(head), title: head.trim(), level, star, priority, blocks: toBlocks(body), text: plain(body) }
     })
     sections.push({ id: slug(s.title || 'section'), title: s.title, intro: toBlocks(s.lines.join('\n')), questions })
   }

@@ -3,12 +3,12 @@
 Backend questions test whether you understand **how a request flows through your server, how you secure it, and how you handle errors**. VTMS, Digital Classroom and TaskFlow give you real examples for almost every answer.
 
 :::note
-**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle** for the Kochi role. Full Express + TypeScript details are in [1b · TypeScript](01b-typescript.html#typescript-with-node-express-postgresql).
+**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle**. Full Express + TypeScript details are in [1b · TypeScript](01b-typescript.html#typescript-with-node-express-postgresql).
 :::
 
 ## Node.js fundamentals
 
-### What is Node.js, and why is it good for APIs? {basic}
+### What is Node.js, and why is it good for APIs? {basic} {p2}
 
 :::quick
 **Node.js runs JavaScript on the server (V8 engine + libuv). It's non-blocking: while it waits for the database or network, it serves other requests.**
@@ -32,7 +32,7 @@ Backend questions test whether you understand **how a request flows through your
 "When is Node a bad choice?" → "For CPU-heavy work like video encoding or big calculations, which would block the event loop. Then I'd use worker threads or a separate service."
 :::
 
-### If Node is single-threaded, how does it handle many requests at once? {mid}
+### If Node is single-threaded, how does it handle many requests at once? {mid} {p2}
 
 :::quick
 **Our JavaScript runs on one thread, but slow I/O is handed to the OS / libuv. The event loop keeps taking new requests and runs each callback when its I/O finishes.**
@@ -59,7 +59,7 @@ flowchart LR
 - So one thread serves **thousands of connections**, as long as **no request does heavy CPU work**.
 :::
 
-### Explain the Node.js event loop phases. {adv}
+### Explain the Node.js event loop phases. {adv} {p3}
 
 :::quick
 **Phases: timers → pending callbacks → poll (I/O) → check (`setImmediate`) → close. Between phases: `process.nextTick` first, then promise microtasks.**
@@ -89,7 +89,7 @@ Promise.resolve().then(() => console.log("promise"));
 - So `nextTick` runs before promises, and both run **before the next timer or I/O callback**.
 :::
 
-### Blocking vs non-blocking code? {basic}
+### Blocking vs non-blocking code? {basic} {p2}
 
 :::quick
 **Blocking code makes the single thread wait, so every user waits. Use async APIs and move heavy work off the main thread.**
@@ -116,7 +116,7 @@ app.get("/report", (req, res) => { const r = heavyCalculation(); res.json(r); })
 - For genuinely heavy work, I move it to a **worker thread**, a **background job**, or the **database**, like a SQL `GROUP BY` instead of looping in JavaScript.
 :::
 
-### How do you handle CPU-intensive tasks? (cluster vs worker threads) {adv}
+### How do you handle CPU-intensive tasks? (cluster vs worker threads) {adv} {p3}
 
 :::quick
 **`cluster` / PM2 = several Node processes to use all CPU cores. `worker_threads` = extra threads for one heavy calculation. Queues (BullMQ) for long background jobs.**
@@ -137,7 +137,7 @@ app.get("/report", (req, res) => { const r = heavyCalculation(); res.json(r); })
 - For **long jobs** like big reports or bulk emails, a **background queue** such as **BullMQ** is cleanest.
 :::
 
-### What are streams and buffers? {mid}
+### What are streams and buffers? {mid} {p2}
 
 :::quick
 **A buffer is raw binary data. A stream processes data piece by piece instead of loading it all into memory.**
@@ -165,7 +165,7 @@ app.get("/download", (req, res) => {
 - I'd use streams for **large exports, uploads or CSV processing**.
 :::
 
-### What is the EventEmitter? {mid}
+### What is the EventEmitter? {mid} {p3}
 
 :::quick
 **Objects emit named events and listeners react to them (the observer pattern). Streams, HTTP servers and sockets are built on it.**
@@ -188,7 +188,7 @@ bus.emit("class.booked", { id: 7, teacher: "A" });
 - Example: when a class is booked, **emit an event**, and separate listeners **send the email** and **create the notification**.
 :::
 
-### package.json: dependencies vs devDependencies, package-lock, semver? {basic}
+### package.json: dependencies vs devDependencies, package-lock, semver? {basic} {p2}
 
 :::quick
 **`dependencies` = needed in production. `devDependencies` = tools only (jest, eslint). The lock file pins exact versions. Semver = MAJOR.MINOR.PATCH.**
@@ -213,7 +213,7 @@ bus.emit("class.booked", { id: 7, teacher: "A" });
 In a TypeScript project, `typescript`, `tsx` and the `@types/...` packages are **devDependencies**: types are only needed to build, not at runtime.
 :::
 
-### How do you manage configuration and secrets? {basic}
+### How do you manage configuration and secrets? {basic} {p2}
 
 :::quick
 **Environment variables, never in code. `.env` locally (in `.gitignore`), the hosting dashboard in production, and validate them at startup.**
@@ -242,7 +242,7 @@ Validate env with Zod once and export a typed `env` object: `export const env = 
 
 ## Express essentials
 
-### What is Express, and what is middleware? {basic}
+### What is Express, and what is middleware? {basic} {p2}
 
 :::quick
 **Express is a minimal web framework for Node. Middleware is a function `(req, res, next)` that runs in order; it can change the request, end the response, or call `next()`.**
@@ -273,7 +273,7 @@ app.use(errorHandler);   // last
 - In VTMS the chain is **body parsing → CORS → auth → role check → validation → handler**, with **one error middleware** at the end.
 :::
 
-### What types of middleware are there? {basic}
+### What types of middleware are there? {basic} {p2}
 
 :::quick
 **Application-level, router-level, built-in, third-party, and error-handling (4 arguments: `err, req, res, next`).**
@@ -297,7 +297,7 @@ app.use(errorHandler);   // last
 - **Error-handling** middleware is special: it takes **four arguments, error first**, and that's how Express recognises it.
 :::
 
-### req.params vs req.query vs req.body? {basic}
+### req.params vs req.query vs req.body? {basic} {p2}
 
 :::quick
 **`params` = parts of the URL path (an ID). `query` = after `?` (filters, sorting, pages). `body` = data sent in POST/PUT/PATCH.**
@@ -327,7 +327,7 @@ req.body;              // needs express.json()
 `req.params.id` is always a `string` in TypeScript too. Convert and check it: `const id = Number(req.params.id); if (Number.isNaN(id)) return res.status(400)…`
 :::
 
-### How do you handle errors centrally in Express? {mid}
+### How do you handle errors centrally in Express? {mid} {p2}
 
 :::quick
 **Throw errors (or call `next(err)`) in routes, catch async ones with an `asyncHandler`, and handle all of them in one error middleware at the end.**
@@ -380,7 +380,7 @@ app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
 The error is `unknown`, so you check it with `instanceof` before reading fields.
 :::
 
-### How do you structure an Express project? {mid}
+### How do you structure an Express project? {mid} {p2}
 
 :::quick
 **Layers: routes (URLs + middleware) → controllers (HTTP in/out) → services (business logic) → models / db (data). Export `app` separately from `listen` for tests.**
@@ -410,7 +410,7 @@ src/
 - I **export the Express app** separately from `server.listen`, so **Supertest** can test it.
 :::
 
-### How do you validate request data? {mid}
+### How do you validate request data? {mid} {p2}
 
 :::quick
 **Validate every body, params and query against a schema (Zod, Joi or express-validator) in a reusable middleware; return 400 with clear messages.**
@@ -448,7 +448,7 @@ With Zod, `z.infer<typeof bookingSchema>` gives the TypeScript type from the sam
 
 ## REST API design
 
-### What makes a good REST API? {mid}
+### What makes a good REST API? {mid} {p2}
 
 :::quick
 **Plural-noun resources, HTTP methods for actions, correct status codes, a consistent error format, pagination for lists, and versioning.**
@@ -459,7 +459,7 @@ With Zod, `z.infer<typeof bookingSchema>` gives the TypeScript type from the sam
 
 | Action | Method & URL | Success code |
 |---|---|---|
-| List | `GET /api/retreats?city=kochi&page=2` | 200 |
+| List | `GET /api/retreats?city=goa&page=2` | 200 |
 | Get one | `GET /api/retreats/:id` | 200 (404 if missing) |
 | Create | `POST /api/bookings` | **201** Created |
 | Replace | `PUT /api/retreats/:id` | 200 |
@@ -478,7 +478,7 @@ With Zod, `z.infer<typeof bookingSchema>` gives the TypeScript type from the sam
 - I **version** the API, so changes don't break existing clients.
 :::
 
-### Which HTTP status codes do you use? {basic}
+### Which HTTP status codes do you use? {basic} {p2}
 
 :::quick
 **2xx success, 4xx client mistake, 5xx server failure. 401 = not logged in; 403 = logged in but not allowed.**
@@ -506,7 +506,7 @@ With Zod, `z.infer<typeof bookingSchema>` gives the TypeScript type from the sam
 - **409 Conflict** for duplicates, like an email that already exists.
 :::
 
-### PUT vs PATCH? What is idempotency? {mid}
+### PUT vs PATCH? What is idempotency? {mid} {p2}
 
 :::quick
 **PUT replaces the whole resource; PATCH changes some fields. Idempotent = repeating the request has the same effect as doing it once.**
@@ -531,10 +531,10 @@ With Zod, `z.infer<typeof bookingSchema>` gives the TypeScript type from the sam
 :::
 
 :::proj
-This is your strongest real-world example of idempotency. See Doc 9 → "exactly once". The same idea protects **payments** from being confirmed twice.
+This is your strongest real-world example of idempotency. See My projects → "exactly once". The same idea protects **payments** from being confirmed twice.
 :::
 
-### How do you implement pagination, filtering and sorting? {mid}
+### How do you implement pagination, filtering and sorting? {mid} {p2}
 
 :::quick
 **Read `page`, `limit`, filters and `sort` from the query string, cap the limit, scope to the user, and return items + total pages. Use cursor pagination for very large tables.**
@@ -544,7 +544,7 @@ This is your strongest real-world example of idempotency. See Doc 9 → "exactly
 **📖 Explanation**
 
 ```js
-// GET /api/retreats?city=kochi&sort=price&page=2&limit=20   (PostgreSQL with pg)
+// GET /api/retreats?city=goa&sort=price&page=2&limit=20   (PostgreSQL with pg)
 const page = Math.max(1, Number(req.query.page) || 1);
 const limit = Math.min(100, Number(req.query.limit) || 20);
 const sortCol = { price: "price", newest: "created_at" }[req.query.sort] ?? "created_at"; // allow-list!
@@ -566,7 +566,7 @@ res.json({ items: rows.rows, page, totalPages: Math.ceil(count.rows[0].count / l
 
 ## Authentication & security
 
-### How does JWT authentication work? {mid}
+### How does JWT authentication work? {mid} {p2}
 
 :::quick
 **On login, check the password with bcrypt and sign a JWT (user ID, role, expiry). The client sends it with every request; middleware verifies it and sets `req.user`.**
@@ -608,7 +608,7 @@ A JWT has 3 parts: **header.payload.signature**. The payload is **readable** (Ba
 Add `user` to Express's `Request` type with declaration merging. See [1b · req.user](01b-typescript.html#how-do-you-add-req-user-in-typescript-after-auth-middleware).
 :::
 
-### Access token vs refresh token? {adv}
+### Access token vs refresh token? {adv} {p3}
 
 :::quick
 **Access token: short-lived (~15 min), sent with every request. Refresh token: long-lived, in an HttpOnly cookie and stored on the server, used only to get a new access token.**
@@ -623,7 +623,7 @@ Add `user` to Express's `Request` type with declaration merging. See [1b · req.
 - I'd **rotate** the refresh token on every use to detect theft.
 :::
 
-### Sessions vs JWT? {mid}
+### Sessions vs JWT? {mid} {p2}
 
 :::quick
 **Sessions: the server stores the state (easy to revoke, needs a shared store to scale). JWT: stateless (scales easily, harder to revoke).**
@@ -646,7 +646,7 @@ Add `user` to Express's `Request` type with declaration merging. See [1b · req.
 - For a **React SPA plus API**, a **JWT in an HttpOnly cookie** is a good balance.
 :::
 
-### How do you store passwords safely? {basic}
+### How do you store passwords safely? {basic} {p2}
 
 :::quick
 **Never store passwords, only bcrypt hashes (salted and deliberately slow). Compare with `bcrypt.compare`, and never return the hash.**
@@ -668,7 +668,7 @@ const ok = await bcrypt.compare(input, user.passwordHash);
 - I **never return the hash** in API responses: I exclude it from `SELECT` queries (or `select: false` in Mongoose).
 :::
 
-### How do you implement role-based access control (RBAC)? {mid}
+### How do you implement role-based access control (RBAC)? {mid} {p2}
 
 :::quick
 **After auth sets `req.user`, a `requireRole("admin")` middleware returns 403 if the role isn't allowed. Also check ownership: users only touch their own data.**
@@ -700,7 +700,7 @@ Forgetting **ownership** checks: role alone isn't enough. A user with the right 
 Type roles as a union, `type Role = "admin" | "host" | "guest"`, and write `requireRole(...roles: Role[])`, so a typo like `requireRole("admn")` is a compile error.
 :::
 
-### What is CORS, and how do you configure it? {basic}
+### What is CORS, and how do you configure it? {basic} {p2}
 
 :::quick
 **Browsers block calls to a different origin unless the server allows it with CORS headers. Configure an explicit allow-list of your frontend domains.**
@@ -732,7 +732,7 @@ app.use(cors({ origin: ["https://task-flow-client-roan.vercel.app"], credentials
 - CORS **doesn't protect the API** from tools like Postman; that's the job of **authentication**.
 :::
 
-### How do you secure an Express API? (checklist) {mid}
+### How do you secure an Express API? (checklist) {mid} {p2}
 
 :::quick
 **Helmet, rate limiting, schema validation, parameterized queries, bcrypt, short-lived tokens in HttpOnly cookies, strict CORS, secrets in env, HTTPS.**
@@ -761,7 +761,7 @@ app.use(cors({ origin: ["https://task-flow-client-roan.vercel.app"], credentials
 - **Secrets in environment variables**, **HTTPS**, and I **never send sensitive fields** like password hashes to the client.
 :::
 
-### How do you handle file uploads? {mid}
+### How do you handle file uploads? {mid} {p2}
 
 :::quick
 **Multer receives the file; validate type and size; upload to cloud storage (Cloudinary/S3) and save only the URL in the database. For big files, use signed direct uploads.**
@@ -777,7 +777,7 @@ app.use(cors({ origin: ["https://task-flow-client-roan.vercel.app"], credentials
 
 ## Real-time, performance & production
 
-### WebSockets vs polling vs Server-Sent Events? {mid}
+### WebSockets vs polling vs Server-Sent Events? {mid} {p2}
 
 :::quick
 **Polling = client asks repeatedly. SSE = server pushes one way. WebSockets / Socket.io = two-way, persistent, real-time.**
@@ -799,7 +799,7 @@ app.use(cors({ origin: ["https://task-flow-client-roan.vercel.app"], credentials
 - I used **Socket.io** for my **chat app**, with **rooms per conversation** and **JWT verification during the connection handshake**.
 :::
 
-### How do you improve API performance? {adv}
+### How do you improve API performance? {adv} {p3}
 
 :::quick
 **Measure first, then: database (indexes, select only needed columns, avoid N+1), caching, parallel calls, pagination and compression, background jobs.**
@@ -826,7 +826,7 @@ flowchart LR
 - At **Snowa**, optimising **aggregation pipelines and compound indexes** made a clear difference to dashboard load times.
 :::
 
-### What is the N+1 query problem? {mid}
+### What is the N+1 query problem? {mid} {p2}
 
 :::quick
 **One query for a list, then one more query per item: 100 items = 101 queries. Fix it by fetching related data in one go (JOIN, `$in`, `populate`).**
@@ -853,7 +853,7 @@ const { rows } = await pool.query(
 - In SQL that's a **JOIN**; in MongoDB, **`populate`**, a **`$lookup`**, or one **`$in`** query with all the IDs.
 :::
 
-### How do you prevent double booking (race conditions) in an API? {adv}
+### How do you prevent double booking (race conditions) in an API? {adv} {p3}
 
 :::quick
 **Do the check and the write in one database transaction with a row lock (`SELECT … FOR UPDATE`), or let a constraint reject the conflict. Never "check in JavaScript, then insert".**
@@ -895,7 +895,7 @@ finally { client.release(); }
 - Alternatives: a single **conditional `UPDATE … WHERE seats_left >= $1`**, or a **unique constraint**, so the database itself rejects the conflict.
 :::
 
-### How do you receive webhooks safely (for example, payments)? {mid}
+### How do you receive webhooks safely (for example, payments)? {mid} {p2}
 
 :::quick
 **Verify the signature with the shared secret (using the raw body), respond 200 quickly, make processing idempotent, and do slow work in the background.**
@@ -925,7 +925,7 @@ app.post("/webhooks/payments", express.raw({ type: "application/json" }), async 
 - I'd never confirm a booking from the frontend alone; the **server-verified payment** decides.
 :::
 
-### How do you make a Node app production-ready? {mid}
+### How do you make a Node app production-ready? {mid} {p2}
 
 :::quick
 **Validated env config, structured logging, central error handling, a `/health` endpoint, graceful shutdown, auto-restart, security middleware, and CI tests before deploy.**
@@ -941,11 +941,11 @@ app.post("/webhooks/payments", express.raw({ type: "application/json" }), async 
 - **CI that runs tests before deploying**; my APIs **auto-deploy to Render from GitHub**.
 :::
 
-### How do you test Express APIs? {mid}
+### How do you test Express APIs? {mid} {p2}
 
 :::quick
 **Unit-test services with Jest/Vitest; integration-test endpoints with Supertest against the exported app and a separate test database.**
-**Why it matters:** testing is a "good to have" for the Kochi role, and permission tests catch real bugs.
+**Why it matters:** testing is a "good to have" in most job descriptions, and permission tests catch real bugs.
 :::
 
 **📖 Explanation**
@@ -969,7 +969,7 @@ test("teacher cannot access admin reports", async () => {
 
 ## Practice problems
 
-### Practice 1: Build Express's middleware runner {adv}
+### Practice 1: Build Express's middleware runner {adv} {p3}
 
 `runMiddleware(fns, req)` calls each `(req, next)` in order. A function can stop the chain by not calling `next`. Return the final `req`.
 
@@ -1018,7 +1018,7 @@ function runMiddleware(fns, req) {
 **Explain it:** this is exactly how Express works. Each middleware receives `next`, a closure over the index; not calling it ends the chain, which is how auth middleware returns 401.
 :::
 
-### Practice 2: Fixed-window rate limiter {mid}
+### Practice 2: Fixed-window rate limiter {mid} {p2}
 
 `createLimiter(max, windowMs, now)` returns `allow(ip)`, which returns `true` if that IP has made fewer than `max` requests in the current window. `now()` returns the current time (injected so it's testable).
 
@@ -1063,7 +1063,7 @@ function createLimiter(max, windowMs, now) {
 **Explain it:** this is how `express-rate-limit` works by default. **Follow-up:** "Multiple servers?" Store the counters in Redis so all instances share them.
 :::
 
-### Practice 3: Parse a query string {basic}
+### Practice 3: Parse a query string {basic} {p2}
 
 `parseQuery("?subject=maths&page=2&lang=te&lang=en")` → `{ subject: "maths", page: "2", lang: ["te", "en"] }`. Decode `%20` and similar.
 
@@ -1106,7 +1106,7 @@ function parseQuery(qs) {
 **Explain it:** Express does this for you into `req.query`. That's also why `req.query.x` can unexpectedly be an **array**, so always validate types.
 :::
 
-### Practice 4: Build an EventEmitter {mid}
+### Practice 4: Build an EventEmitter {mid} {p3}
 
 Implement `on`, `off` and `emit`. `emit` returns `true` if there were listeners.
 
@@ -1152,7 +1152,7 @@ class Emitter {
 **Explain it:** the observer pattern. Copying the list before calling protects against listeners removing themselves mid-loop.
 :::
 
-### Practice 5: Retry with exponential backoff {adv}
+### Practice 5: Retry with exponential backoff {adv} {p3}
 
 `retry(fn, attempts, baseMs)` calls the async `fn`; if it fails, it waits `baseMs`, then `baseMs*2`, `baseMs*4`… and tries again, up to `attempts` total. It rethrows the last error.
 

@@ -21,7 +21,7 @@ The most-asked Git, GitHub, Docker & GCP interview questions, explained simply: 
 
 ## Git and GitHub
 
-### What is Git? What is the difference between Git and GitHub? {basic} {star}
+### What is Git? What is the difference between Git and GitHub? {basic} {star} {p2}
 
 :::quick
 **Git** is a version-control tool on your computer that tracks every change to your code. **GitHub** is a website that hosts Git repositories online, so teams can share code, review pull requests and run automation.
@@ -35,7 +35,7 @@ Git is like the "track changes + history" feature on your laptop. GitHub is like
 - Git is a distributed version-control system; GitHub is a cloud platform that hosts Git repos and adds collaboration features like pull requests, issues and Actions.
 :::
 
-### Explain the basic Git workflow and commands {basic} {star}
+### Explain the basic Git workflow and commands {basic} {star} {p1}
 
 :::quick
 Edit files → `git add` (stage) → `git commit` (save a snapshot) → `git push` (upload to GitHub). Use `git pull` to get others' changes.
@@ -57,7 +57,7 @@ git log --oneline                # history
 git diff                         # see unstaged changes
 ```
 
-### What is a branch? How do you work with branches? {basic} {star}
+### What is a branch? How do you work with branches? {basic} {star} {p2}
 
 :::quick
 A branch is an independent line of development. You create a branch for each feature or bug fix, work there, and merge it back into `main` when it's ready, so `main` always stays stable.
@@ -75,7 +75,7 @@ git branch -d feature/login       # delete after merging
 - I create a short-lived branch per feature, push it, open a pull request, and merge after review. main always stays deployable.
 :::
 
-### git merge vs git rebase {mid} {star}
+### git merge vs git rebase {mid} {star} {p1}
 
 :::quick
 **Merge** combines two branches and creates a **merge commit**, keeping the full history as it happened. **Rebase** moves your commits **on top of** the latest main, giving a clean, straight history. Don't rebase branches that others are also using.
@@ -92,7 +92,7 @@ git merge main          # bring main's changes in (merge commit)
 git rebase main         # replay my commits on top of main (linear history)
 ```
 
-### How do you resolve a merge conflict? {mid} {star}
+### How do you resolve a merge conflict? {mid} {star} {p1}
 
 :::quick
 A conflict happens when two branches change the **same lines**. Git marks the conflict in the file. Open it, decide what the correct code is (keep one side or combine both), remove the markers, test, then `git add` and commit.
@@ -114,7 +114,7 @@ git commit                 # (or: git rebase --continue during a rebase)
 - I read both changes, talk to the other developer if needed, combine them correctly, remove the markers, and run the tests before committing.
 :::
 
-### What is a pull request? {basic} {star}
+### What is a pull request? {basic} {star} {p2}
 
 :::quick
 A pull request (PR) asks to merge your branch into another (usually `main`). Teammates **review the code**, leave comments, automated tests run, and after approval it's merged.
@@ -126,7 +126,7 @@ A pull request (PR) asks to merge your branch into another (usually `main`). Tea
 - Write a clear description: what changed and why, and how to test it.
 - Respond to review comments politely; fix and push again.
 
-### git fetch vs git pull {basic} {star}
+### git fetch vs git pull {basic} {star} {p2}
 
 :::quick
 `git fetch` downloads new changes from GitHub **but doesn't change your files**. `git pull` = `fetch` + `merge`: it downloads **and** updates your current branch.
@@ -136,7 +136,7 @@ A pull request (PR) asks to merge your branch into another (usually `main`). Tea
 Fetch = checking your mailbox and reading the letters. Pull = reading them **and** acting on them immediately.
 :::
 
-### git stash, reset and revert {mid}
+### git stash, reset and revert {mid} {p2}
 
 :::quick
 `git stash` temporarily saves unfinished work so you can switch branches. `git reset` moves your branch back (rewrites history; use only locally). `git revert` creates a **new commit that undoes** an old one (safe for shared branches).
@@ -149,7 +149,7 @@ git revert a1b2c3    # safely undo a pushed commit
 git reset --soft HEAD~1   # undo my last local commit, keep the changes
 ```
 
-### What is .gitignore? {basic}
+### What is .gitignore? {basic} {p2}
 
 :::quick
 A file listing what Git should **not** track: `node_modules`, `.env` (secrets), build folders, log files.
@@ -168,7 +168,7 @@ Committing `.env` with passwords or API keys. If it happens, change those secret
 
 ## Docker
 
-### What is Docker? Why use it? {basic} {star}
+### What is Docker? Why use it? {basic} {star} {p1}
 
 :::quick
 Docker packages an application **with everything it needs** (Node version, libraries, settings) into a **container**, so it runs the same on every computer: developer laptop, test server or cloud.
@@ -188,7 +188,7 @@ Like a shipping container: whatever is inside (furniture, cars), the ship, train
 - Docker packages an app and its dependencies into a portable container, so it behaves the same in development and production.
 :::
 
-### Image vs container {basic} {star}
+### Image vs container {basic} {star} {p2}
 
 :::quick
 An **image** is a read-only template (the recipe). A **container** is a running instance of an image (the dish). One image can create many containers.
@@ -198,7 +198,7 @@ An **image** is a read-only template (the recipe). A **container** is a running 
 Image = a cake recipe. Container = an actual cake baked from it. You can bake many cakes from one recipe.
 :::
 
-### Write a Dockerfile for a Node.js app {mid} {star}
+### Write a Dockerfile for a Node.js app {mid} {star} {p1}
 
 :::quick
 Start from a Node base image, copy `package.json` first and install dependencies (so Docker can cache that step), then copy the code and set the start command.
@@ -221,7 +221,7 @@ EXPOSE 4000                  # the port the app uses
 CMD ["node", "server.js"]    # start command
 ```
 
-### What is Docker Compose? {mid} {star}
+### What is Docker Compose? {mid} {star} {p2}
 
 :::quick
 Docker Compose runs **multiple containers together** (frontend, backend, database) using one `docker-compose.yml` file and one command: `docker compose up`.
@@ -252,7 +252,7 @@ volumes:
 - Compose defines my whole MERN stack in one file; services reach each other by service name, like mongo:27017.
 :::
 
-### Common Docker commands {basic}
+### Common Docker commands {basic} {p2}
 
 ```bash
 docker build -t my-app .        # build an image
@@ -266,7 +266,7 @@ docker compose up -d --build    # start all services
 docker compose down             # stop all
 ```
 
-### What is a Docker volume? {mid}
+### What is a Docker volume? {mid} {p2}
 
 :::quick
 Containers lose their data when deleted. A **volume** stores data **outside** the container (on the host), so database data survives restarts and rebuilds.
@@ -278,7 +278,7 @@ Containers lose their data when deleted. A **volume** stores data **outside** th
 You have real GCP experience: you deployed an application on GCP for Swashodhan Trust. Mention it.
 :::
 
-### What is cloud computing? What is GCP? {basic} {star}
+### What is cloud computing? What is GCP? {basic} {star} {p2}
 
 :::quick
 **Cloud computing** means renting servers, storage, databases and other services over the internet and paying only for what you use. **GCP** is Google's cloud platform (others: AWS, Azure).
@@ -303,7 +303,7 @@ Instead of buying a generator for your house, you use electricity from the grid 
 Only describe the GCP steps you actually did. For anything else, say "the approach I would take is…".
 :::
 
-### What are the main GCP services? {basic}
+### What are the main GCP services? {basic} {p2}
 
 :::quick
 Know these by name and what each one is for. That's usually enough for a full stack interview.
@@ -322,7 +322,7 @@ VPC / Firewall   → private network and allowed ports
 Cloud Logging    → application logs
 ```
 
-### How would you deploy a MERN app on GCP? {mid} {star}
+### How would you deploy a MERN app on GCP? {mid} {star} {p1}
 
 :::quick
 Two common ways: **(1) Compute Engine VM**, where you set up the server yourself, or **(2) Cloud Run**, where you deploy Docker containers and Google handles scaling.
@@ -354,7 +354,7 @@ gcloud run deploy api --image asia-south1-docker.pkg.dev/my-project/apps/api \
 - For a containerised app I would use Cloud Run: it scales automatically and I only pay when requests come in.
 :::
 
-### What is a reverse proxy (Nginx)? What is PM2? {mid}
+### What is a reverse proxy (Nginx)? What is PM2? {mid} {p2}
 
 :::quick
 **Nginx** receives all internet traffic on port 80/443 and forwards it to your Node app (and can serve React files and handle HTTPS). **PM2** keeps your Node app running, restarts it if it crashes, and restarts it after a server reboot.
@@ -370,7 +370,7 @@ pm2 startup && pm2 save          # restart automatically after reboot
 pm2 logs api
 ```
 
-### What is CI/CD? {basic}
+### What is CI/CD? {basic} {p1}
 
 :::quick
 **CI (Continuous Integration):** every push automatically runs tests and builds. **CD (Continuous Deployment):** if they pass, the code is deployed automatically. Tools: GitHub Actions, Cloud Build.
@@ -393,7 +393,7 @@ jobs:
       - run: npm test
 ```
 
-### What is IAM? How do you keep cloud apps secure? {mid}
+### What is IAM? How do you keep cloud apps secure? {mid} {p2}
 
 :::quick
 **IAM** (Identity and Access Management) controls **who can do what** in your cloud project. Give each person or service **only the permissions they need** (least privilege).

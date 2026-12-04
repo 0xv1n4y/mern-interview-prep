@@ -9,6 +9,7 @@ import { AiCoach } from '@/components/AiCoach'
 import type { Block, Question } from '@/lib/parse'
 import { doneKey, useStored } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { PRIORITY } from '@/lib/priority'
 
 const LEVEL: Record<string, { label: string; dot: string }> = {
   basic: { label: 'Basic', dot: 'bg-emerald-500' },
@@ -43,7 +44,8 @@ function PlaygroundSlot(props: React.ComponentProps<typeof Playground>) {
   )
 }
 
-export function QuestionItem({ q, n, pageId, pageTitle }: { q: Question; n: number; pageId: string; pageTitle: string }) {
+/** value = accordion key; defaults to the question id (pages that mix several topics pass a unique one). */
+export function QuestionItem({ q, n, pageId, pageTitle, value }: { q: Question; n: number; pageId: string; pageTitle: string; value?: string }) {
   const [doneVal, setDone] = useStored(doneKey(pageId, q.id))
   const done = doneVal === '1'
   const [tab, setTab] = useState('learn')
@@ -59,7 +61,7 @@ export function QuestionItem({ q, n, pageId, pageTitle }: { q: Question; n: numb
   const level = LEVEL[q.level]
 
   return (
-    <AccordionItem value={q.id} id={q.id} className={cn('scroll-mt-24 rounded-xl border border-border/70 bg-card px-0 transition-colors last:border-b', done && 'bg-muted/30')}>
+    <AccordionItem value={value ?? q.id} id={value ?? q.id} className={cn('scroll-mt-24 rounded-xl border border-border/70 bg-card px-0 transition-colors last:border-b', done && 'bg-muted/30')}>
       <AccordionTrigger className="items-center gap-3 px-4 py-3.5 hover:no-underline sm:px-5">
         <span className="flex min-w-0 flex-1 items-start gap-3 text-left">
           <span className={cn('mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border text-xs font-medium tabular-nums text-muted-foreground', done && 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400')}>
@@ -70,6 +72,7 @@ export function QuestionItem({ q, n, pageId, pageTitle }: { q: Question; n: numb
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-2.5">
+          {q.priority && <span className={cn('rounded border px-1.5 py-px text-[11px] font-semibold', PRIORITY[q.priority].cls)} title={PRIORITY[q.priority].title}>{PRIORITY[q.priority].label}</span>}
           {q.star && <Star className="size-4 fill-amber-400 text-amber-400" aria-label="Must-ask" />}
           {level && <span className={cn('size-2 rounded-full', level.dot)} title={level.label} aria-label={level.label} />}
         </span>

@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react'
 
 export type Route = { page: string; anchor: string }
 
+/** The page shown at the site root. */
+export const HOME = 'top100'
+
 function read(): Route {
-  const [page = 'index', anchor = ''] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/')
-  return { page: page || 'index', anchor }
+  const [page = HOME, anchor = ''] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/')
+  return { page: page || HOME, anchor }
 }
 
 export function useRoute(): Route {

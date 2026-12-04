@@ -22,7 +22,7 @@ The most-asked Node.js & Express interview questions, explained simply: short an
 
 ## Node.js basics
 
-### What is Node.js? {basic} {star}
+### What is Node.js? {basic} {star} {p1}
 
 :::quick
 Node.js is a **runtime** that lets you run JavaScript on the **server**, outside the browser. It is built on Chrome's V8 engine and uses **non-blocking, event-driven** I/O.
@@ -44,7 +44,7 @@ Before Node, JavaScript could only live inside the browser. Node gave JavaScript
 - I use it with Express to build REST APIs for my React apps.
 :::
 
-### Why is Node.js single-threaded? How does it handle many requests? {mid} {star}
+### Why is Node.js single-threaded? How does it handle many requests? {mid} {star} {p1}
 
 :::quick
 Node runs your JavaScript on **one main thread**, but slow work (database queries, file reads, network calls) is handed off to the system (via **libuv**). While waiting, Node serves other requests. When the work finishes, its callback is queued and the **event loop** runs it.
@@ -64,7 +64,7 @@ One waiter in a restaurant takes orders from all tables and gives them to the ki
 Saying "Node can't handle many users because it's single-threaded". The I/O work happens in the background; only JavaScript execution is single-threaded.
 :::
 
-### What is npm? What is package.json? {basic} {star}
+### What is npm? What is package.json? {basic} {star} {p2}
 
 :::quick
 **npm** installs packages (libraries). **package.json** lists your project's name, scripts and dependencies. **package-lock.json** locks exact versions so everyone installs the same thing.
@@ -84,7 +84,7 @@ npm run dev                 # run a script from package.json
 }
 ```
 
-### What is the difference between CommonJS (require) and ES Modules (import)? {basic}
+### What is the difference between CommonJS (require) and ES Modules (import)? {basic} {p2}
 
 :::quick
 **CommonJS** uses `require` / `module.exports` (older Node default). **ES Modules** use `import` / `export` (modern standard, used in React too). Enable ESM in Node with `"type": "module"` in package.json.
@@ -100,7 +100,7 @@ import express from 'express';
 export default router;
 ```
 
-### What are streams in Node.js? {mid}
+### What are streams in Node.js? {mid} {p2}
 
 :::quick
 Streams read or write data **piece by piece** instead of loading everything into memory. Used for big files, video, and file uploads/downloads.
@@ -118,7 +118,7 @@ app.get('/download', (req, res) => {
 });
 ```
 
-### process.nextTick vs setImmediate vs setTimeout {adv}
+### process.nextTick vs setImmediate vs setTimeout {adv} {p3}
 
 :::quick
 `process.nextTick` runs **right after the current operation**, before anything else. Promise callbacks run next. `setTimeout(fn, 0)` and `setImmediate` run in later phases of the event loop.
@@ -135,7 +135,7 @@ console.log('sync');
 
 ## Express.js
 
-### What is Express.js? {basic} {star}
+### What is Express.js? {basic} {star} {p2}
 
 :::quick
 Express is a small, popular **web framework** for Node.js. It makes it easy to create routes, use middleware and send responses, so you can build REST APIs quickly.
@@ -159,7 +159,7 @@ app.listen(4000, () => console.log('Server running on port 4000'));
 - It gives routing, middleware and helpers like res.json, so I can focus on business logic.
 :::
 
-### What is middleware? {basic} {star}
+### What is middleware? {basic} {star} {p1}
 
 :::quick
 Middleware is a function with `(req, res, next)` that runs **between the request and the response**. It can read or change the request, stop the request (send a response), or call `next()` to pass control on.
@@ -193,7 +193,7 @@ app.use(helmet());                     // security headers
 - I use them for parsing, logging, authentication, validation and central error handling.
 :::
 
-### What is the difference between req.params, req.query and req.body? {basic}
+### What is the difference between req.params, req.query and req.body? {basic} {p1}
 
 :::quick
 `params` = values in the URL path, `query` = values after `?`, `body` = data sent in POST/PUT requests.
@@ -212,7 +212,7 @@ app.post('/api/users', (req, res) => {
 });
 ```
 
-### What is a REST API? Explain HTTP methods and status codes {basic} {star}
+### What is a REST API? Explain HTTP methods and status codes {basic} {star} {p1}
 
 :::quick
 A REST API uses **URLs for things (resources)** and **HTTP methods for actions**: `GET` read, `POST` create, `PUT` replace, `PATCH` update part, `DELETE` remove. It returns proper **status codes**.
@@ -239,7 +239,7 @@ DELETE /api/products/5      → delete               204
 - I return precise status codes, such as 201 for created, 401 vs 403 for auth, and 404 when not found.
 :::
 
-### How do you structure an Express project? {mid} {star}
+### How do you structure an Express project? {mid} {star} {p2}
 
 :::quick
 Split code by responsibility: **routes** (URLs) → **controllers** (handle request/response) → **services** (business logic) → **models** (database). Keep config, middleware and utilities in their own folders.
@@ -262,7 +262,7 @@ src/
 - Routes only map URLs, controllers stay thin, services hold business rules, and models talk to the database. This makes the code easy to test and maintain.
 :::
 
-### Write a simple CRUD API with Express {basic}
+### Write a simple CRUD API with Express {basic} {p2}
 
 ```js
 // routes/product.routes.js
@@ -301,7 +301,7 @@ module.exports = router;
 // app.js:  app.use('/api/products', require('./routes/product.routes'));
 ```
 
-### How do you handle errors in Express? {mid} {star}
+### How do you handle errors in Express? {mid} {star} {p1}
 
 :::quick
 Catch errors in routes and pass them to `next(err)`. Add **one error-handling middleware at the end** (it has 4 arguments) that logs the error and sends a clean JSON response. Never send stack traces to users.
@@ -328,7 +328,7 @@ app.use((err, req, res, next) => {
 - All errors flow to one central error middleware, so every response has the same format and internal details stay in the logs.
 :::
 
-### How do you validate request data? {mid}
+### How do you validate request data? {mid} {p2}
 
 :::quick
 **Never trust data from the client.** Validate the body, params and query before using them, with a library like **Joi**, **Zod** or **express-validator**, and return 400 with clear messages.
@@ -354,7 +354,7 @@ router.post('/', validate(userSchema), createUser);
 
 ## Authentication and security
 
-### How does JWT authentication work? {mid} {star}
+### How does JWT authentication work? {mid} {star} {p1}
 
 :::quick
 1) User logs in with email + password. 2) Server checks the password and creates a **JWT** (signed token with the user id and role). 3) Client sends the token with every request. 4) Middleware **verifies** the token before allowing access.
@@ -409,7 +409,7 @@ app.get('/api/admin/stats', auth, allow('admin'), getStats);
 - In VTMS I used JWT with role-based access for teachers, schools and admins.
 :::
 
-### How do you store passwords securely? {basic} {star}
+### How do you store passwords securely? {basic} {star} {p1}
 
 :::quick
 Never store plain passwords. **Hash** them with **bcrypt** (which adds a random **salt** and is deliberately slow). At login, compare the typed password with the stored hash.
@@ -425,7 +425,7 @@ const hash = await bcrypt.hash('myPassword123', 10);       // save this
 const ok = await bcrypt.compare('myPassword123', hash);    // true at login
 ```
 
-### What is CORS? {basic} {star}
+### What is CORS? {basic} {star} {p1}
 
 :::quick
 CORS (Cross-Origin Resource Sharing) is a browser rule: a page from one origin (e.g. `localhost:3000`) can't call an API on another origin (`localhost:4000`) unless the server allows it.
@@ -440,7 +440,7 @@ app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 - CORS is enforced by the browser. I allow only my frontend's origin, never all origins in production.
 :::
 
-### What are environment variables? {basic} {star}
+### What are environment variables? {basic} {star} {p2}
 
 :::quick
 Settings like database URLs, API keys and JWT secrets are kept **outside the code** in environment variables (a `.env` file locally), so secrets aren't pushed to GitHub and each environment (dev/production) can have different values.
@@ -457,7 +457,7 @@ require('dotenv').config();
 app.listen(process.env.PORT);
 ```
 
-### How do you secure an Express API? {mid}
+### How do you secure an Express API? {mid} {p1}
 
 :::quick
 Security is layers: validate input, protect passwords, limit requests, restrict origins and check permissions on every request.

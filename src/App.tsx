@@ -6,11 +6,13 @@ import { Kbd } from '@/components/ui/kbd'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Sidebar } from '@/components/Sidebar'
 import { TopicPage } from '@/components/TopicPage'
+import { Top100Page } from '@/components/Top100Page'
+import { MockInterview } from '@/components/MockInterview'
 import { SearchDialog } from '@/components/SearchDialog'
 import { AiSettings } from '@/components/AiSettings'
 import { ALL_PAGES } from '@/pages'
 import { getPage } from '@/lib/data'
-import { useRoute, href } from '@/lib/router'
+import { useRoute, href, HOME } from '@/lib/router'
 import { store } from '@/lib/store'
 import { openAiSettings } from '@/lib/ai'
 
@@ -42,7 +44,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', on)
   }, [])
 
-  const info = ALL_PAGES.find((p) => p.slug === route.page && getPage(p.slug)) ?? ALL_PAGES[0]
+  const info = ALL_PAGES.find((p) => p.slug === route.page && (p.special || getPage(p.slug))) ?? ALL_PAGES[0]
   useEffect(() => { document.title = `${info.title} · Interview Prep` }, [info.title])
 
   return (
@@ -59,7 +61,7 @@ export default function App() {
               </TooltipTrigger>
               <TooltipContent>{sidebar ? 'Hide menu' : 'Show menu'}</TooltipContent>
             </Tooltip>
-            <a href={href('index')} className="mr-2 flex items-center gap-2 font-semibold tracking-tight">
+            <a href={href(HOME)} className="mr-2 flex items-center gap-2 font-semibold tracking-tight">
               <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground"><GraduationCap className="size-4" /></span>
               <span className="hidden sm:inline">Interview Prep</span>
             </a>
@@ -88,7 +90,9 @@ export default function App() {
             <div className="h-full w-64 overflow-y-auto"><Sidebar current={info.slug} /></div>
           </aside>
           <main className="min-w-0 flex-1">
-            <TopicPage key={info.slug} info={info} group={info.group} anchor={route.page === info.slug ? route.anchor : ''} />
+            {info.slug === 'top100' ? <Top100Page />
+              : info.slug === 'mock' ? <MockInterview />
+              : <TopicPage key={info.slug} info={info} group={info.group} anchor={route.page === info.slug ? route.anchor : ''} />}
           </main>
         </div>
 

@@ -1,6 +1,6 @@
 # 1b · TypeScript ⭐
 
-The Kochi Full Stack role says **"TypeScript throughout"**: React + Node/Express + PostgreSQL. Expect TypeScript questions in **every** technical round, and expect them to be mixed with React and Node.
+Most full-stack job descriptions in 2026–27 ask for **TypeScript** across React + Node/Express + PostgreSQL. Expect TypeScript questions in **every** technical round, and expect them to be mixed with React and Node.
 
 :::note
 **The one idea behind every answer:** TypeScript = JavaScript + **types that are checked before the code runs**. The types are **removed** when it compiles, so they never exist at runtime. Data from outside (API requests, `fetch`, the database) must still be **validated at runtime**.
@@ -12,7 +12,7 @@ The Kochi Full Stack role says **"TypeScript throughout"**: React + Node/Express
 
 ## Basics
 
-### What is TypeScript and why use it? {basic}
+### What is TypeScript and why use it? {basic} {p2}
 
 :::quick
 **TypeScript is JavaScript with static types. It catches mistakes while you write code instead of when users hit them.**
@@ -56,7 +56,7 @@ total("100", 2); // ❌ compile error: string is not assignable to number
 - "Does TypeScript check data at runtime?" → No. Use runtime validation (like Zod) for API input.
 :::
 
-### What is the difference between type and interface? {basic}
+### What is the difference between type and interface? {basic} {p2}
 
 :::quick
 **Both describe object shapes. `interface` can be extended and merged; `type` can also describe unions, tuples and other types.**
@@ -94,7 +94,7 @@ type AdminT = User & { permissions: string[] };           // extend with `&`
 "When do you *need* an interface?" → when extending a library type by declaration merging, for example adding `user` to Express's `Request`.
 :::
 
-### any vs unknown vs never? {mid}
+### any vs unknown vs never? {mid} {p2}
 
 :::quick
 **`any` switches checking off. `unknown` means "could be anything, check it first". `never` means "this can't happen".**
@@ -128,7 +128,7 @@ function fail(msg: string): never { throw new Error(msg); }  // never returns
 - So: **`unknown` is the safe version of `any`**.
 :::
 
-### What is type inference? When should you write types yourself? {basic}
+### What is type inference? When should you write types yourself? {basic} {p2}
 
 :::quick
 **TypeScript works out most types itself from the values. Write types for function parameters, return types of public functions, and empty starting values.**
@@ -155,7 +155,7 @@ let result: User | null = null;                    // ✅ annotate: null alone t
 - I annotate **empty starting values**, like `useState<User[]>([])` or a variable that starts as `null`.
 :::
 
-### What are union and intersection types? {basic}
+### What are union and intersection types? {basic} {p2}
 
 :::quick
 **Union `A | B` = one OR the other. Intersection `A & B` = both combined.**
@@ -183,7 +183,7 @@ function printId(id: Id) {
 - I use unions for **fixed sets of values**, like a booking status, and intersections to **add shared fields**, like timestamps, to models.
 :::
 
-### What are literal types, enums and as const? {mid}
+### What are literal types, enums and as const? {mid} {p2}
 
 :::quick
 **A literal type is an exact value (`"paid"`). Unions of literals or `as const` objects are usually preferred over `enum`.**
@@ -211,7 +211,7 @@ type RoleT = typeof ROLES[keyof typeof ROLES];   // "ADMIN" | "USER"
 - They're simpler and match what comes from the database or JSON, which are plain strings.
 :::
 
-### What is type narrowing? What are type guards? {mid}
+### What is type narrowing? What are type guards? {mid} {p2}
 
 :::quick
 **Narrowing = TypeScript reduces a wide type to a specific one after a check (`typeof`, `instanceof`, `in`, `===`). A type guard is a function that does the check for you.**
@@ -248,7 +248,7 @@ function isUser(x: unknown): x is User {
 - I use it for **`unknown` data**, like a parsed JSON body.
 :::
 
-### What are discriminated unions? {mid}
+### What are discriminated unions? {mid} {p2}
 
 :::quick
 **A union of objects that all share one field (like `kind` or `status`), so a `switch` on that field gives the exact type in each branch.**
@@ -284,7 +284,7 @@ function render(state: FetchState<User[]>) {
 - I'd use this for **request states** in React and for **payment statuses**.
 :::
 
-### What do optional (?) and readonly mean? What is the non-null assertion (!)? {basic}
+### What do optional (?) and readonly mean? What is the non-null assertion (!)? {basic} {p2}
 
 :::quick
 **`?` = the property may be missing. `readonly` = can't be reassigned. `!` = "trust me, it's not null"; use it rarely.**
@@ -312,7 +312,7 @@ if (el2) el2.textContent = "safe";              // ✅ better: check it
 - I **prefer a real check** or optional chaining over `!`.
 :::
 
-### What is tsconfig.json? What does "strict" do? {mid}
+### What is tsconfig.json? What does "strict" do? {mid} {p2}
 
 :::quick
 **`tsconfig.json` configures the compiler. `"strict": true` turns on all the important safety checks, like null checks and no implicit `any`.**
@@ -353,7 +353,7 @@ if (el2) el2.textContent = "safe";              // ✅ better: check it
 
 ## Generics & utility types
 
-### What are generics? {mid}
+### What are generics? {mid} {p2}
 
 :::quick
 **Generics are type parameters (`<T>`): write one function or type that works for many types while keeping the exact type.**
@@ -390,7 +390,7 @@ const res = await api<Retreat[]>("/api/retreats");   // res.data is Retreat[]
 - React itself uses them: **`useState<User | null>(null)`**.
 :::
 
-### What are generic constraints (extends) and keyof? {adv}
+### What are generic constraints (extends) and keyof? {adv} {p3}
 
 :::quick
 **`<T extends X>` limits T to types that have X's shape. `keyof T` gives the union of T's property names.**
@@ -426,7 +426,7 @@ type Config = typeof config;  // { port: number; env: string }
 - **`typeof value`** turns an existing value into a type, so I don't repeat myself.
 :::
 
-### Which utility types do you use? (Partial, Pick, Omit, Record…) {mid}
+### Which utility types do you use? (Partial, Pick, Omit, Record…) {mid} {p2}
 
 :::quick
 **Built-in helpers that create new types from existing ones: `Partial`, `Required`, `Pick`, `Omit`, `Record`, `Readonly`, `ReturnType`, `Awaited`.**
@@ -465,7 +465,7 @@ type UsersById     = Record<number, PublicUser>;      // lookup object
 - **`Record`** for lookup objects, and **`ReturnType`** / **`Awaited`** to reuse a function's result type.
 :::
 
-### What are mapped and conditional types? {adv}
+### What are mapped and conditional types? {adv} {p3}
 
 :::quick
 **Mapped types loop over keys to build a new type (`{ [K in keyof T]: … }`). Conditional types choose a type with `T extends X ? A : B`.**
@@ -494,7 +494,7 @@ type A = ElementOf<string[]>;  // string
 - In app code I mostly **use** these through utility types rather than writing complex ones.
 :::
 
-### What is type assertion (as)? How is it different from satisfies? {adv}
+### What is type assertion (as)? How is it different from satisfies? {adv} {p3}
 
 :::quick
 **`as` overrides TypeScript ("trust me"); it doesn't check or convert anything. `satisfies` checks a value against a type but keeps the exact inferred type.**
@@ -521,7 +521,7 @@ const routes = {
 
 ## TypeScript with React
 
-### How do you type props and children in React? {basic}
+### How do you type props and children in React? {basic} {p2}
 
 :::quick
 **Describe props with an `interface`, use it in the function parameter, and use `React.ReactNode` for children.**
@@ -559,7 +559,7 @@ function RetreatCard({ title, price, tags = [], onBook, children }: RetreatCardP
 - I avoid `React.FC` in new code, because a plain typed function is **simpler and clearer**.
 :::
 
-### How do you type useState, useRef and events? {mid}
+### How do you type useState, useRef and events? {mid} {p2}
 
 :::quick
 **`useState` infers from the starting value; add `<T>` when it starts empty or `null`. `useRef<HTMLInputElement>(null)` for DOM refs. Events use `React.ChangeEvent<…>` / `React.FormEvent`.**
@@ -591,7 +591,7 @@ function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
 - Tip: hovering over `onChange` in the editor shows the **exact event type** to use.
 :::
 
-### How do you type a custom hook and Context? {mid}
+### How do you type a custom hook and Context? {mid} {p2}
 
 :::quick
 **Type the hook's return value (often a tuple `as const` or an object). For Context, type the value and throw if it's used outside its Provider.**
@@ -638,7 +638,7 @@ function useAuth() {
 - That way, every component gets a **non-null, fully typed** context.
 :::
 
-### How do you make a generic React component? {adv}
+### How do you make a generic React component? {adv} {p3}
 
 :::quick
 **Add a type parameter to the component: `function List<T>({ items, render }: ListProps<T>)`. TypeScript infers T from the `items` you pass.**
@@ -669,7 +669,7 @@ function List<T>({ items, getKey, render }: ListProps<T>) {
 
 ## TypeScript with Node, Express & PostgreSQL
 
-### How do you set up a Node + Express project with TypeScript? {basic}
+### How do you set up a Node + Express project with TypeScript? {basic} {p2}
 
 :::quick
 **Install `typescript`, `@types/node`, `@types/express`; add `tsconfig.json`; run with `tsx` in development and `tsc` to build to `dist/` for production.**
@@ -717,7 +717,7 @@ src/
 "What are `@types` packages?" → type definitions (`.d.ts` files) for libraries written in plain JavaScript, maintained in DefinitelyTyped.
 :::
 
-### How do you type Express request and response? {mid}
+### How do you type Express request and response? {mid} {p2}
 
 :::quick
 **`Request<Params, ResBody, ReqBody, Query>` and `Response<ResBody>` are generics. Type the body and params so the handler knows their shape.**
@@ -750,7 +750,7 @@ app.get("/bookings/:id", async (req: Request<BookingParams>, res: Response) => {
 - Important: these types are **only a promise**, not a check. I still **validate `req.body` at runtime**, for example with **Zod**.
 :::
 
-### How do you add req.user in TypeScript (after auth middleware)? {adv}
+### How do you add req.user in TypeScript (after auth middleware)? {adv} {p3}
 
 :::quick
 **Use declaration merging: extend Express's `Request` interface in a `.d.ts` file with `user?: …`.**
@@ -787,7 +787,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 - This is one of the cases where **`interface`** is required, because only interfaces merge.
 :::
 
-### Compile-time types vs runtime validation: why do you need Zod? {mid}
+### Compile-time types vs runtime validation: why do you need Zod? {mid} {p2}
 
 :::quick
 **TypeScript types disappear after compiling, so they can't check data that arrives at runtime. Zod checks the data AND gives you the TypeScript type from one schema.**
@@ -831,7 +831,7 @@ flowchart LR
 - Invalid data gets a **clear 400 error** before it reaches the database.
 :::
 
-### How do you use TypeScript with PostgreSQL? {mid}
+### How do you use TypeScript with PostgreSQL? {mid} {p2}
 
 :::quick
 **With the `pg` library, pass a row type: `pool.query<User>(sql, params)`. Or use a typed ORM / query builder like Prisma or Drizzle, which generate types from the schema.**
@@ -870,10 +870,10 @@ export async function getRetreatsByCity(city: string): Promise<RetreatRow[]> {
 :::
 
 :::proj
-Digital Classroom Monitoring: Node.js + PostgreSQL (Neon), parameterized inserts with `ON CONFLICT DO NOTHING` so retries never double-count. See Doc 5 and Doc 9.
+Digital Classroom Monitoring: Node.js + PostgreSQL (Neon), parameterized inserts with `ON CONFLICT DO NOTHING` so retries never double-count. See the PostgreSQL and My projects pages.
 :::
 
-### How do you share types between the React frontend and the Node backend? {mid}
+### How do you share types between the React frontend and the Node backend? {mid} {p2}
 
 :::quick
 **Put shared types (or Zod schemas) in one shared folder or package that both apps import. One change updates both sides.**
@@ -903,7 +903,7 @@ export type CreateBooking = z.infer<typeof CreateBookingSchema>;
 - That's the biggest benefit of **TypeScript throughout the stack**: the frontend and backend **can't drift apart**.
 :::
 
-### How would you migrate a JavaScript project to TypeScript? {mid}
+### How would you migrate a JavaScript project to TypeScript? {mid} {p2}
 
 :::quick
 **Gradually: add `tsconfig` with `allowJs`, rename files one at a time (start with shared utilities and models), fix errors, then turn on `strict`.**
@@ -931,7 +931,7 @@ export type CreateBooking = z.infer<typeof CreateBookingSchema>;
 
 Say what's wrong **before** opening the answer.
 
-### Spot it: a useState that starts empty {basic}
+### Spot it: a useState that starts empty {basic} {p2}
 
 ```tsx
 const [users, setUsers] = useState([]);
@@ -943,7 +943,7 @@ setUsers([{ id: 1, name: "V" }]);
 **Fix:** `useState<User[]>([])`.
 :::
 
-### Spot it: an object that may be undefined {basic}
+### Spot it: an object that may be undefined {basic} {p2}
 
 ```ts
 const user = users.find(u => u.id === 5);
@@ -955,7 +955,7 @@ console.log(user.name);
 **Fix:** `user?.name`, or `if (!user) return …` first.
 :::
 
-### Spot it: an unsafe error in catch {mid}
+### Spot it: an unsafe error in catch {mid} {p2}
 
 ```ts
 try { await save(); }
@@ -967,7 +967,7 @@ catch (err) { console.log(err.message); }
 **Fix:** `if (err instanceof Error) console.log(err.message);`
 :::
 
-### Spot it: trusting JSON with as {mid}
+### Spot it: trusting JSON with as {mid} {p2}
 
 ```ts
 const body = JSON.parse(raw) as Booking;
@@ -979,7 +979,7 @@ await db.insert(body);
 **Fix:** `const body = BookingSchema.parse(JSON.parse(raw));` (runtime validation with Zod).
 :::
 
-### Spot it: a URL param used as a number {basic}
+### Spot it: a URL param used as a number {basic} {p2}
 
 ```ts
 app.get("/retreats/:id", (req, res) => {
@@ -992,11 +992,11 @@ app.get("/retreats/:id", (req, res) => {
 **Fix:** `const id = Number(req.params.id);` and return 400 if it's `NaN`.
 :::
 
-## The Kochi role: likely founder-round questions
+## Startup rounds: likely founder questions
 
-This role is a **small founding team** building a **wellness-retreat marketplace**. They want someone who can **own features end to end**, **ask the right questions** and **use AI tools well**. These answers use your real experience.
+Small startups (the examples use a **booking marketplace**) want someone who can **own features end to end**, **ask the right questions** and **use AI tools well**. These answers use your real experience.
 
-### How would you build a feature end to end, for example "book a retreat"? {mid}
+### How would you build a feature end to end, for example "book a retreat"? {mid} {p2}
 
 :::quick
 **Clarify the need → design data and API → build backend with validation and tests → build the UI → deploy → check it with real use.**
@@ -1028,7 +1028,7 @@ flowchart LR
 - I **deploy, watch real usage** and improve it. That's exactly how I took **Digital Classroom from idea to pilot in four weeks**.
 :::
 
-### How do you use AI tools in your development work? {basic}
+### How do you use AI tools in your development work? {basic} {p2}
 
 :::quick
 **AI writes and explains code fast; I own the decisions: requirements, design, review, testing and approval.**
@@ -1056,7 +1056,7 @@ Your real example: **Digital Classroom Monitoring** was built with AI writing mu
 - AI didn't remove the work; it **moved my work to deciding, reviewing and testing**.
 :::
 
-### Have you done payment integration? How would you build it? {mid}
+### Have you done payment integration? How would you build it? {mid} {p2}
 
 :::quick
 **Be honest: "Not in production yet." Then show you know the safe flow: create the order on the server, pay on the client, verify the signature on the server, and confirm with a webhook.**
@@ -1100,7 +1100,7 @@ sequenceDiagram
 - That's the same **"exactly once"** idea I used in Digital Classroom for usage records, so I'm confident I can pick it up quickly.
 :::
 
-### What testing have you done? {basic}
+### What testing have you done? {basic} {p2}
 
 :::quick
 **Unit tests for logic, API tests for routes, and real-device testing for releases. Digital Classroom has 80+ automated tests.**
@@ -1130,7 +1130,7 @@ it("rejects a booking with 0 guests", async () => {
 - I focus tests on **what's risky**: money, data correctness and permissions, rather than chasing 100% coverage.
 :::
 
-### What DevOps experience do you have? {basic}
+### What DevOps experience do you have? {basic} {p2}
 
 :::quick
 **Deployed full-stack apps myself: Render for the Node API, Neon for PostgreSQL, Vercel for React; environment variables, staged releases and monitoring.**
@@ -1149,7 +1149,7 @@ it("rejects a booking with 0 guests", async () => {
 Only list tools you've actually used. If asked about Docker or AWS and you haven't used them in a project, say "I know the basics and I'm learning it", not "yes".
 :::
 
-### Why do you want to join an early-stage startup? {basic}
+### Why do you want to join an early-stage startup? {basic} {p2}
 
 :::quick
 **You like owning problems end to end, working close to users, and seeing your ideas shipped; that's what you've been doing at the Trust.**
@@ -1159,11 +1159,11 @@ Only list tools you've actually used. If asked about Docker or AWS and you haven
 :::say
 - At Swashodhan Trust I've worked like a **one-person product team**: I find the problem, design the solution, build it and support it.
 - I **enjoy that ownership**, and I want to keep doing it with a **strong founding team** where my ideas matter.
-- A marketplace for wellness retreats is a **real product with real users**, and building it from the early stage is exactly the experience I want.
+- Building a **real product with real users** from the early stage is exactly the experience I want.
 - I'm also **comfortable with ambiguity**: I'll ask questions, make trade-offs and ship working software.
 :::
 
-### What questions should you ask them at the end? {basic}
+### What questions should you ask them at the end? {basic} {p2}
 
 :::quick
 **Ask about the product, the team and how success is measured. Never leave without asking at least two.**
@@ -1175,4 +1175,4 @@ Only list tools you've actually used. If asked about Docker or AWS and you haven
 - "How do **you use AI tools** in the team today?"
 - "How big is the **tech team**, and who would I work with day to day?"
 - "What would **a great first 90 days** look like for this role?"
-- "The role says **Remote / Hybrid (Kochi)** and **Monday to Saturday**: how does that work in practice?"
+- "How does **remote or hybrid** work in practice for the team?"

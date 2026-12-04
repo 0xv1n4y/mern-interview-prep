@@ -21,7 +21,7 @@ The most-asked SQL & PostgreSQL interview questions, explained simply: short ans
 
 ## SQL basics
 
-### What is SQL? What is PostgreSQL? {basic} {star}
+### What is SQL? What is PostgreSQL? {basic} {star} {p2}
 
 :::quick
 **SQL** (Structured Query Language) is the language for working with relational databases: storing, reading, updating and deleting data in tables. **PostgreSQL** is a powerful, free, open-source relational database that uses SQL, with extras like JSONB, full-text search and strong reliability.
@@ -37,7 +37,7 @@ SQL is the language; PostgreSQL is one of the "shops" that understands it (other
 - I used PostgreSQL with Node.js in my Classroom Monitoring project.
 :::
 
-### What are the types of SQL commands (DDL, DML, DQL, DCL, TCL)? {basic}
+### What are the types of SQL commands (DDL, DML, DQL, DCL, TCL)? {basic} {p2}
 
 ```sql
 DDL (structure):    CREATE, ALTER, DROP, TRUNCATE
@@ -47,7 +47,7 @@ DCL (permissions):  GRANT, REVOKE
 TCL (transactions): BEGIN, COMMIT, ROLLBACK
 ```
 
-### What are primary key and foreign key? {basic} {star}
+### What are primary key and foreign key? {basic} {star} {p1}
 
 :::quick
 A **primary key** uniquely identifies each row (unique + not null). A **foreign key** in one table points to the primary key of another table, creating a relationship and preventing invalid links.
@@ -76,7 +76,7 @@ CREATE TABLE orders (
 );
 ```
 
-### DELETE vs TRUNCATE vs DROP {basic}
+### DELETE vs TRUNCATE vs DROP {basic} {p2}
 
 :::quick
 `DELETE` removes chosen rows (can use WHERE, can be rolled back). `TRUNCATE` removes **all** rows quickly but keeps the table. `DROP` removes the **whole table** (structure and data).
@@ -86,7 +86,11 @@ CREATE TABLE orders (
 DELETE = erase some lines from a notebook. TRUNCATE = tear out all pages but keep the cover. DROP = throw the notebook away.
 :::
 
-### Basic queries: SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN {basic}
+:::tip
+**Can TRUNCATE be rolled back?** In **PostgreSQL, yes**, if you run it inside a transaction (`BEGIN; TRUNCATE orders; ROLLBACK;` brings the rows back). In **MySQL, no**: TRUNCATE commits automatically. DELETE fires row triggers and can use `WHERE`; TRUNCATE is much faster on big tables.
+:::
+
+### Basic queries: SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN {basic} {p2}
 
 ```sql
 SELECT name, email FROM customers WHERE city = 'Hyderabad';
@@ -99,7 +103,7 @@ SELECT DISTINCT city FROM customers;
 
 ## Joins, grouping and common queries
 
-### Explain the types of JOINs {basic} {star}
+### Explain the types of JOINs {basic} {star} {p1}
 
 :::quick
 **INNER JOIN:** only rows that match in both tables. **LEFT JOIN:** all rows from the left table + matches from the right (NULL if none). **RIGHT JOIN:** opposite of LEFT. **FULL JOIN:** all rows from both. **SELF JOIN:** a table joined with itself.
@@ -132,7 +136,7 @@ WHERE o.id IS NULL;
 - A common trick: LEFT JOIN + WHERE right.id IS NULL finds rows with no match.
 :::
 
-### WHERE vs HAVING, and GROUP BY {basic} {star}
+### WHERE vs HAVING, and GROUP BY {basic} {star} {p1}
 
 :::quick
 `GROUP BY` groups rows so you can use COUNT, SUM, AVG on each group. `WHERE` filters **rows before** grouping. `HAVING` filters **groups after** grouping.
@@ -152,7 +156,7 @@ ORDER BY total DESC;
 Using an aggregate like `COUNT(*)` inside WHERE. Aggregates belong in HAVING.
 :::
 
-### Find the second highest salary {basic} {star}
+### Find the second highest salary {basic} {star} {p1}
 
 ```sql
 -- Method 1: subquery
@@ -175,7 +179,7 @@ SELECT salary FROM (
 Mention `DENSE_RANK` handles ties correctly, e.g. if two people share the top salary.
 :::
 
-### Find duplicate records {basic}
+### Find duplicate records {basic} {p2}
 
 ```sql
 SELECT email, COUNT(*)
@@ -184,7 +188,7 @@ GROUP BY email
 HAVING COUNT(*) > 1;
 ```
 
-### Highest-paid employee in each department {mid}
+### Highest-paid employee in each department {mid} {p1}
 
 :::quick
 **Window functions** (`ROW_NUMBER`, `RANK`, `DENSE_RANK`) calculate over groups of rows **without collapsing them** like GROUP BY does.
@@ -198,7 +202,7 @@ SELECT department, name, salary FROM (
 ) t WHERE rn = 1;
 ```
 
-### What is a subquery? What is a view? {mid}
+### What is a subquery? What is a view? {mid} {p2}
 
 :::quick
 A **subquery** is a query inside another query. A **view** is a saved query that you can use like a table.
@@ -220,7 +224,7 @@ SELECT * FROM monthly_sales;
 
 ## Indexes, transactions and design
 
-### What is an index? How does it make queries faster? {mid} {star}
+### What is an index? How does it make queries faster? {mid} {star} {p1}
 
 :::quick
 An index is a sorted data structure (usually a **B-tree**) on one or more columns. The database jumps straight to matching rows instead of reading every row (**full table scan**). It speeds up reads but slows inserts/updates slightly and uses disk space.
@@ -251,7 +255,7 @@ EXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 42;
 - To find slow queries I use EXPLAIN ANALYZE and check for sequential scans on large tables.
 :::
 
-### What is a transaction? Explain ACID {mid} {star}
+### What is a transaction? Explain ACID {mid} {star} {p1}
 
 :::quick
 A transaction groups steps so they **all succeed or all fail**. **ACID:** **A**tomicity (all or nothing), **C**onsistency (rules stay valid), **I**solation (transactions don't disturb each other), **D**urability (saved data survives a crash).
@@ -274,7 +278,7 @@ COMMIT;      -- save both
 - In my Classroom Monitoring API, each batch of records is saved in one transaction with a unique key, so retries never create duplicates.
 :::
 
-### What is normalisation? {mid} {star}
+### What is normalisation? {mid} {star} {p1}
 
 :::quick
 Organising tables to **remove repeated data** and avoid update mistakes. **1NF:** one value per cell. **2NF:** every column depends on the whole primary key. **3NF:** no column depends on another non-key column.
@@ -288,7 +292,7 @@ Instead of writing the customer's full address on every order, save it once in a
 
 - **Denormalisation** = adding some duplication on purpose for faster reads (e.g. reports).
 
-### How do you design tables for a one-to-many and many-to-many relationship? {mid}
+### How do you design tables for a one-to-many and many-to-many relationship? {mid} {p2}
 
 :::quick
 **One-to-many:** put a foreign key in the "many" table (orders.customer_id). **Many-to-many:** create a **junction table** with two foreign keys.
@@ -303,7 +307,7 @@ CREATE TABLE enrollments (
 );
 ```
 
-### SQL vs NoSQL: when would you use each? {basic} {star}
+### SQL vs NoSQL: when would you use each? {basic} {star} {p1}
 
 :::quick
 **SQL (PostgreSQL):** structured, related data that needs strong consistency: payments, orders, inventory, reports. **NoSQL (MongoDB):** flexible or nested data, fast-changing structure, very large scale: profiles, logs, catalogues.
@@ -313,7 +317,7 @@ CREATE TABLE enrollments (
 - I pick based on the data: highly related and transactional → PostgreSQL; flexible documents → MongoDB.
 :::
 
-### What is SQL injection and how do you prevent it? {basic} {star}
+### What is SQL injection and how do you prevent it? {basic} {star} {p1}
 
 :::quick
 An attacker types SQL code into an input, and if your code joins that text directly into a query, it runs. **Prevent it with parameterised queries** (placeholders), never string concatenation.
@@ -328,7 +332,7 @@ db.query("SELECT * FROM users WHERE email = '" + email + "'");
 db.query('SELECT * FROM users WHERE email = $1', [email]);
 ```
 
-### How do you connect PostgreSQL with Node.js? {basic}
+### How do you connect PostgreSQL with Node.js? {basic} {p2}
 
 :::quick
 Use the `pg` library with a **connection pool** (reuses connections) and parameterised queries. ORMs like Prisma or Sequelize are also common.

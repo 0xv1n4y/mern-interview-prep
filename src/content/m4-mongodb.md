@@ -21,7 +21,7 @@ The most-asked MongoDB interview questions, explained simply: short answer, ever
 
 ## MongoDB basics
 
-### What is MongoDB? How is it different from SQL databases? {basic} {star}
+### What is MongoDB? How is it different from SQL databases? {basic} {star} {p1}
 
 :::quick
 MongoDB is a **NoSQL, document database**. It stores data as JSON-like **documents** in **collections**, with a flexible structure. SQL databases (MySQL, PostgreSQL) store data in **tables with fixed columns** and use joins.
@@ -52,7 +52,7 @@ SQL is like an Excel sheet: every row must have the same columns. MongoDB is lik
 - I used MongoDB in VTMS and PostgreSQL in my Classroom Monitoring project.
 :::
 
-### What are database, collection and document? {basic} {star}
+### What are database, collection and document? {basic} {star} {p2}
 
 :::quick
 **Database** holds collections. **Collection** holds documents (like a table). **Document** is one record (like a row), stored as BSON.
@@ -63,7 +63,7 @@ SQL:      Database → Table      → Row      → Column
 MongoDB:  Database → Collection → Document → Field
 ```
 
-### Write basic CRUD queries {basic} {star}
+### Write basic CRUD queries {basic} {star} {p1}
 
 :::quick
 Create = `insertOne/insertMany`, Read = `find/findOne`, Update = `updateOne/updateMany`, Delete = `deleteOne/deleteMany`.
@@ -95,7 +95,7 @@ db.users.updateMany({}, { $inc: { loginCount: 1 } });
 db.users.deleteOne({ name: 'Vinay' });
 ```
 
-### What is the _id field? {basic}
+### What is the _id field? {basic} {p2}
 
 :::quick
 Every document gets a unique `_id`. By default it's an **ObjectId**: a 12-byte value that includes the creation time, so it's unique and roughly sorted by time.
@@ -103,7 +103,7 @@ Every document gets a unique `_id`. By default it's an **ObjectId**: a 12-byte v
 
 ## Mongoose
 
-### What is Mongoose? What is a schema and a model? {basic} {star}
+### What is Mongoose? What is a schema and a model? {basic} {star} {p1}
 
 :::quick
 Mongoose is a Node.js library for MongoDB. A **schema** defines the shape and rules of documents. A **model** is created from the schema and is used to query the collection.
@@ -135,7 +135,7 @@ const users = await User.find({ role: 'user' }).sort({ createdAt: -1 });
 - A schema defines fields and rules; a model is the interface to the collection.
 :::
 
-### How do you create relationships in MongoDB? Embed vs reference {mid} {star}
+### How do you create relationships in MongoDB? Embed vs reference {mid} {star} {p1}
 
 :::quick
 **Embed:** put related data inside the document (good when it's small and always read together, like an address). **Reference:** store the other document's `_id` (good when data is large, shared or grows without limit, like a user's orders).
@@ -162,7 +162,7 @@ const orderSchema = new mongoose.Schema({
 - A document has a 16 MB limit, so unlimited lists like comments or orders should be referenced.
 :::
 
-### What is populate() in Mongoose? {basic} {star}
+### What is populate() in Mongoose? {basic} {star} {p2}
 
 :::quick
 `populate()` replaces a referenced `_id` with the actual document from the other collection, like a simple join.
@@ -173,7 +173,7 @@ const orders = await Order.find().populate('user', 'name email');
 // order.user is now { _id, name, email } instead of just an id
 ```
 
-### What are Mongoose middleware (hooks)? {mid}
+### What are Mongoose middleware (hooks)? {mid} {p2}
 
 :::quick
 Functions that run automatically **before or after** actions like `save`. The most common use is hashing a password before saving a user.
@@ -189,7 +189,7 @@ userSchema.pre('save', async function (next) {
 
 ## Aggregation, indexes and performance
 
-### What is the aggregation pipeline? {mid} {star}
+### What is the aggregation pipeline? {mid} {star} {p1}
 
 :::quick
 A way to process data in **stages**, like an assembly line: `$match` (filter) → `$group` (group and calculate) → `$sort` → `$project` (choose fields) → `$lookup` (join) → `$limit`.
@@ -222,7 +222,7 @@ db.orders.aggregate([
 - At Snowa I optimised dashboard reports with aggregation pipelines and compound indexes.
 :::
 
-### What is an index? Why use it? {mid} {star}
+### What is an index? Why use it? {mid} {star} {p1}
 
 :::quick
 An index is a sorted list of a field's values that lets MongoDB find documents **without scanning the whole collection**. It makes reads much faster but adds a small cost to writes and uses storage.
@@ -247,7 +247,7 @@ db.orders.find({ user: id }).sort({ createdAt: -1 }).explain('executionStats');
 // Look for IXSCAN (index used) instead of COLLSCAN (full scan)
 ```
 
-### How do you do pagination in MongoDB? {mid} {star}
+### How do you do pagination in MongoDB? {mid} {star} {p1}
 
 :::quick
 Simple: `skip()` + `limit()`. For large collections, use **cursor-based pagination** (`_id` greater/less than the last seen id), because `skip` gets slower as pages go deeper.
@@ -262,7 +262,7 @@ const users = await User.find().sort({ _id: -1 }).skip((page - 1) * limit).limit
 const next = await User.find({ _id: { $lt: lastId } }).sort({ _id: -1 }).limit(10);
 ```
 
-### Does MongoDB support transactions? {mid}
+### Does MongoDB support transactions? {mid} {p2}
 
 :::quick
 Yes, multi-document **ACID transactions** are supported on replica sets. Use them when several documents must change together (e.g. reduce stock and create an order).
@@ -283,7 +283,7 @@ try {
 }
 ```
 
-### What are replication and sharding? {adv}
+### What are replication and sharding? {adv} {p3}
 
 :::quick
 **Replication** (replica set): copies of the same data on several servers for **high availability** (if one goes down, another takes over). **Sharding:** splitting data across servers for **scaling** very large collections.

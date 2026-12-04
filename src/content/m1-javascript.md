@@ -29,7 +29,7 @@ The most-asked JavaScript interview questions, explained simply: short answer, e
 These are asked in almost every interview. Answer them confidently and briefly.
 :::
 
-### What is JavaScript? {basic}
+### What is JavaScript? {basic} {p2}
 
 :::quick
 JavaScript is a programming language that makes web pages interactive. It runs in every browser, and with Node.js it also runs on servers.
@@ -50,7 +50,7 @@ If a web page is a house, **HTML** is the walls, **CSS** is the paint, and **Jav
 - It runs in the browser and, with Node.js, on the server, so I use one language across the whole MERN stack.
 :::
 
-### What are the data types in JavaScript? {basic} {star}
+### What are the data types in JavaScript? {basic} {star} {p2}
 
 :::quick
 7 **primitive** types: `string`, `number`, `boolean`, `undefined`, `null`, `bigint`, `symbol`. Everything else is an **object** (including arrays and functions).
@@ -80,7 +80,7 @@ typeof null;    // 'object'  (an old bug in JavaScript)
 - Primitives are copied by value; objects are copied by reference.
 :::
 
-### What is the difference between var, let and const? {basic} {star}
+### What is the difference between var, let and const? {basic} {star} {p1}
 
 :::quick
 `var` is function-scoped and can be re-declared. `let` and `const` are block-scoped (inside `{ }`). `const` cannot be reassigned. Use `const` by default, `let` when the value must change, and avoid `var`.
@@ -114,7 +114,7 @@ user.name = 'Ravi';  // allowed: we change the object inside
 Saying "const values can never change". The **variable** can't be reassigned, but an object or array inside it can be modified.
 :::
 
-### What is hoisting? {basic} {star}
+### What is hoisting? {basic} {star} {p1}
 
 :::quick
 Before running code, JavaScript moves declarations to the top of their scope. `var` is hoisted with the value `undefined`; function declarations are hoisted completely; `let` and `const` are hoisted but cannot be used before their line (this gap is called the **Temporal Dead Zone**).
@@ -140,7 +140,7 @@ let b = 20;
 - Function declarations can be called before they are written; `let` and `const` cannot be used before their line.
 :::
 
-### What is the difference between == and ===? {basic} {star}
+### What is the difference between == and ===? {basic} {star} {p1}
 
 :::quick
 `==` compares values **after converting types**. `===` compares **value and type** with no conversion. Always use `===`.
@@ -164,7 +164,7 @@ null === undefined// false
 - I always use strict equality.
 :::
 
-### What is the difference between null and undefined? {basic}
+### What is the difference between null and undefined? {basic} {p2}
 
 :::quick
 `undefined` means a variable exists but has **no value yet** (JavaScript sets it). `null` means **"empty on purpose"** (you set it).
@@ -181,7 +181,7 @@ typeof a;       // 'undefined'
 typeof b;       // 'object'
 ```
 
-### What are truthy and falsy values? {basic}
+### What are truthy and falsy values? {basic} {p2}
 
 :::quick
 In an `if`, every value becomes true or false. **Falsy** values: `false`, `0`, `""` (empty string), `null`, `undefined`, `NaN`. Everything else is **truthy**, even `[]`, `{}` and `"0"`.
@@ -201,7 +201,7 @@ console.log(count ?? 10);  // 0   (?? only replaces null/undefined)
 Mention `??` (nullish coalescing). It shows you know modern JavaScript.
 :::
 
-### What is the difference between primitive and reference types? {mid} {star}
+### What is the difference between primitive and reference types? {mid} {star} {p1}
 
 :::quick
 Primitives are **copied by value** (you get a separate copy). Objects and arrays are **copied by reference** (both variables point to the same object).
@@ -234,7 +234,7 @@ console.log(p1.name); // 'Ravi' (same object)
 Closures and scope are the most-asked "concept" questions. Use the simple examples here.
 :::
 
-### What is scope? {basic}
+### What is scope? {basic} {p2}
 
 :::quick
 Scope decides **where a variable can be used**. Global scope: everywhere. Function scope: inside that function. Block scope: inside `{ }` (for `let`/`const`). Inner code can see outer variables, not the other way round.
@@ -256,7 +256,7 @@ function team() {
 }
 ```
 
-### What is a closure? {mid} {star}
+### What is a closure? {mid} {star} {p1}
 
 :::quick
 A closure is a function that **remembers the variables from where it was created**, even after the outer function has finished running.
@@ -292,7 +292,7 @@ console.log(counter()); // 3  (count is remembered)
 - Real uses: debounce timers, event handlers and React hooks.
 :::
 
-### Function declaration vs function expression vs arrow function {basic}
+### Function declaration vs function expression vs arrow function {basic} {p2}
 
 :::quick
 A **declaration** (`function add() {}`) is fully hoisted. An **expression** (`const add = function () {}`) is not. An **arrow function** (`const add = () => {}`) is shorter and does **not have its own `this`**.
@@ -308,7 +308,7 @@ const mul = (a, b) => a * b;                   // arrow (implicit return)
 - Arrow functions are short and take `this` from the surrounding code, so I use them for callbacks.
 :::
 
-### What is `this` in JavaScript? {mid} {star}
+### What is `this` in JavaScript? {mid} {star} {p1}
 
 :::quick
 `this` points to **the object that is calling the function**. In a method it's that object; in a normal function call it's `undefined` (strict mode); in an arrow function it's taken from the surrounding code.
@@ -336,7 +336,7 @@ fn();               // this is lost → 'Hi undefined'
 - Arrow functions are the exception: they use `this` from the outer scope.
 :::
 
-### What are call, apply and bind? {mid} {star}
+### What are call, apply and bind? {mid} {star} {p2}
 
 :::quick
 All three let you choose what `this` should be. `call` runs the function now with arguments one by one; `apply` runs it now with arguments as an array; `bind` returns a **new function** to run later.
@@ -362,7 +362,7 @@ Memory trick: **C**all = **C**ommas, **A**pply = **A**rray, **B**ind = **B**ack 
 Async code is asked in every MERN interview: callbacks, promises, async/await and the event loop.
 :::
 
-### What is the difference between synchronous and asynchronous code? {basic}
+### What is the difference between synchronous and asynchronous code? {basic} {p2}
 
 :::quick
 **Synchronous:** each line waits for the previous one. **Asynchronous:** slow tasks (API calls, timers, file reads) run in the background, and the rest of the code continues.
@@ -379,7 +379,7 @@ console.log('2. Sit and chat');
 // Output: 1, 2, then 3 after 2 seconds
 ```
 
-### Explain the event loop {mid} {star}
+### Explain the event loop {mid} {star} {p1}
 
 :::quick
 JavaScript runs one thing at a time on the **call stack**. Slow tasks are handed to the browser/Node. When they finish, their callbacks wait in a queue. The **event loop** moves them to the stack **only when the stack is empty**. **Promise callbacks (microtasks) always run before timers (macrotasks).**
@@ -416,7 +416,7 @@ console.log('D');
 - That's why heavy loops freeze the page: they block the only thread.
 :::
 
-### What is callback hell? {basic}
+### What is callback hell? {basic} {p2}
 
 :::quick
 Many callbacks nested inside each other, forming a "pyramid" that is hard to read and handle errors in. Fix it with **promises** or **async/await**.
@@ -438,7 +438,7 @@ const orders = await getOrders(user);
 const details = await getDetails(orders[0]);
 ```
 
-### What is a Promise? {basic} {star}
+### What is a Promise? {basic} {star} {p1}
 
 :::quick
 A Promise is an object for a value that will arrive **later**. It has 3 states: **pending** (waiting), **fulfilled** (success) and **rejected** (failed). Use `.then()` for success, `.catch()` for errors, `.finally()` for both.
@@ -465,7 +465,7 @@ orderFood
 - It avoids callback hell and gives one place to handle errors with `.catch`.
 :::
 
-### What is async/await? How do you handle errors? {basic} {star}
+### What is async/await? How do you handle errors? {basic} {star} {p1}
 
 :::quick
 `async/await` is a cleaner way to write promises. `await` pauses inside an `async` function until the promise finishes. Handle errors with `try/catch`.
@@ -494,7 +494,7 @@ async function getUser(id) {
 `fetch` does **not** throw an error for 404 or 500. Always check `res.ok`.
 :::
 
-### Promise.all, allSettled, race and any {mid}
+### Promise.all, allSettled, race and any {mid} {p2}
 
 :::quick
 `Promise.all`: wait for all; fails if **any** fails. `allSettled`: wait for all; never fails, gives each result. `race`: first one to finish (pass or fail). `any`: first one to **succeed**.
@@ -513,7 +513,7 @@ results.forEach(r => console.log(r.status)); // 'fulfilled' or 'rejected'
 - For independent API calls I use Promise.all so they run in parallel instead of one after another.
 :::
 
-### What are debounce and throttle? {mid} {star}
+### What are debounce and throttle? {mid} {star} {p1}
 
 :::quick
 **Debounce:** run the function only after the user **stops** for a set time (search box). **Throttle:** run it **at most once** every set time (scroll, resize).
@@ -543,7 +543,7 @@ search('r'); search('re'); search('rea'); search('react');
 
 ## Objects, arrays and modern JavaScript (ES6+)
 
-### What are map, filter and reduce? {basic} {star}
+### What are map, filter and reduce? {basic} {star} {p1}
 
 :::quick
 `map` changes every item and returns a new array of the same length. `filter` keeps only the items that pass a test. `reduce` combines all items into one value. None of them change the original array.
@@ -561,13 +561,13 @@ prices.filter(p => p > 150);         // [250, 400]
 prices.reduce((sum, p) => sum + p, 0); // 750
 ```
 
-### forEach vs map {basic}
+### forEach vs map {basic} {p2}
 
 :::quick
 `map` returns a **new array**. `forEach` returns **nothing**; it just runs code for each item. Use `map` to transform data, `forEach` for side effects like logging.
 :::
 
-### What are spread and rest operators? {basic} {star}
+### What are spread and rest operators? {basic} {star} {p2}
 
 :::quick
 Both use `...`. **Spread** opens up an array/object into separate items. **Rest** collects many items into one array.
@@ -589,7 +589,7 @@ function sum(...numbers) { return numbers.reduce((t, n) => t + n, 0); }
 sum(1, 2, 3); // 6
 ```
 
-### What is destructuring? {basic}
+### What is destructuring? {basic} {p2}
 
 :::quick
 A short way to take values out of arrays or objects into variables.
@@ -604,7 +604,7 @@ const [first, second] = ['React', 'Node'];
 function show({ name, age }) { return name + ' is ' + age; } // in parameters
 ```
 
-### What is a prototype? How does inheritance work? {mid}
+### What is a prototype? How does inheritance work? {mid} {p2}
 
 :::quick
 Every object has a hidden link to a **prototype** object. If a property isn't found on the object, JavaScript looks in its prototype, then that prototype's prototype: the **prototype chain**. `class` is just a nicer way to write this.
@@ -628,7 +628,7 @@ d.speak(); // 'Tommy barks'
 
 ## Browser and DOM
 
-### What is the DOM? {basic}
+### What is the DOM? {basic} {p2}
 
 :::quick
 The **Document Object Model** is the browser's tree version of the HTML page. JavaScript can read and change it to update what the user sees.
@@ -644,7 +644,7 @@ title.textContent = 'Welcome!';
 document.querySelector('#btn').addEventListener('click', () => alert('Clicked'));
 ```
 
-### What is event bubbling and event delegation? {mid} {star}
+### What is event bubbling and event delegation? {mid} {star} {p1}
 
 :::quick
 **Bubbling:** an event on a child also travels up to its parents. **Delegation:** put one listener on the parent and check which child was clicked, instead of adding a listener to every child.
@@ -661,7 +661,7 @@ document.querySelector('#list').addEventListener('click', (e) => {
 // Works for items added later too, with only ONE listener
 ```
 
-### localStorage vs sessionStorage vs cookies {basic}
+### localStorage vs sessionStorage vs cookies {basic} {p2}
 
 :::quick
 **localStorage:** stays until deleted (about 5 MB). **sessionStorage:** cleared when the tab closes. **Cookies:** small (4 KB), sent to the server with every request, can be made `HttpOnly` so JavaScript can't read them (safer for login tokens).
@@ -683,7 +683,7 @@ sessionStorage.setItem('step', '2');
 For each one, **say your reasoning out loud**. The interviewer is checking how you think, not just the final answer.
 :::
 
-### Output: var in a loop with setTimeout {mid} {star}
+### Output: var in a loop with setTimeout {mid} {star} {p1}
 
 ```js
 for (var i = 0; i < 3; i++) {
@@ -697,7 +697,7 @@ for (var i = 0; i < 3; i++) {
 - Fix: use `let`, which creates a new `i` for each loop round → prints **0 1 2**.
 :::
 
-### Output: hoisting {basic}
+### Output: hoisting {basic} {p2}
 
 ```js
 console.log(x);
@@ -711,7 +711,7 @@ let y = 10;
 - Third line throws **ReferenceError** (let is in the Temporal Dead Zone).
 :::
 
-### Output: event loop order {mid} {star}
+### Output: event loop order {mid} {star} {p1}
 
 ```js
 console.log('1');
@@ -725,7 +725,7 @@ console.log('4');
 - Synchronous first (1, 4), then promise microtask (3), then timer macrotask (2).
 :::
 
-### Output: async/await order {adv}
+### Output: async/await order {adv} {p3}
 
 ```js
 async function test() {
@@ -742,7 +742,7 @@ console.log('C');
 - A runs immediately. `await` pauses the function and puts the rest (B) in the microtask queue. C runs (synchronous), then B.
 :::
 
-### Output: type conversion {basic}
+### Output: type conversion {basic} {p2}
 
 ```js
 console.log(1 + '2');
@@ -760,7 +760,7 @@ console.log(typeof NaN);
 - `typeof NaN` → **"number"**.
 :::
 
-### Output: object reference {basic}
+### Output: object reference {basic} {p2}
 
 ```js
 const a = { count: 1 };
@@ -775,7 +775,7 @@ console.log({} === {});
 - **false**: two separate objects are never equal, even if they look the same.
 :::
 
-### Output: this inside an arrow function {mid}
+### Output: this inside an arrow function {mid} {p2}
 
 ```js
 const obj = {
@@ -792,7 +792,11 @@ obj.arrow();
 - `arrow()` prints **undefined**: arrow functions don't have their own `this`; they use the outer one (not obj).
 :::
 
-### Output: array methods {basic}
+:::tip
+**Where you run it changes the outer `this`:** in a **Node** file (CommonJS) the outer `this` is `module.exports` (`{}`), so you get **undefined**. In a normal **browser** script it's `window`, and `window.name` is usually **""** (an empty string). In an **ES module** the outer `this` is `undefined`, so it **throws** a TypeError. Say: *"undefined in Node, because the arrow uses the outer `this`, not obj."*
+:::
+
+### Output: array methods {basic} {p2}
 
 ```js
 const arr = [1, 2, 3];
@@ -812,7 +816,7 @@ console.log([10, 1, 3].sort());
 Explain your idea first, then code, then test with an example.
 :::
 
-### Reverse a string {basic}
+### Reverse a string {basic} {p2}
 
 ```js
 const reverse = s => s.split('').reverse().join('');
@@ -833,7 +837,7 @@ check(reverse('React JS'), 'SJ tcaeR', 'with a space');
 ```
 :::
 
-### Check if a string is a palindrome {basic}
+### Check if a string is a palindrome {basic} {p2}
 
 ```js
 function isPalindrome(s) {
@@ -857,7 +861,7 @@ check(isPalindrome('A man, a plan, a canal: Panama'), true, 'sentence with punct
 ```
 :::
 
-### Remove duplicates from an array {basic} {star}
+### Remove duplicates from an array {basic} {star} {p2}
 
 ```js
 const unique = arr => [...new Set(arr)];
@@ -878,7 +882,7 @@ check(unique([5, 5, 5]), [5], 'all the same');
 ```
 :::
 
-### Flatten a nested array {mid}
+### Flatten a nested array {mid} {p2}
 
 ```js
 function flatten(arr) {
@@ -903,7 +907,7 @@ check(flatten([1, 2, 3]), [1, 2, 3], 'already flat');
 ```
 :::
 
-### Two Sum: find two numbers that add up to a target {mid}
+### Two Sum: find two numbers that add up to a target {mid} {p2}
 
 :::quick
 Use an object/Map to remember numbers already seen. One loop = fast (O(n)).

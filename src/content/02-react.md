@@ -3,12 +3,12 @@
 React questions at 3+ years focus on **why things re-render, how hooks really work, and how you structure state**. Connect every answer to TaskFlow, VTMS or the Snowa dashboard.
 
 :::note
-**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle** for the Kochi role. Full TypeScript + React details are in [1b · TypeScript](01b-typescript.html#typescript-with-react).
+**How to read each card:** ⚡ **Quick answer** first (say it in 10 seconds) → 📖 **Explanation** once → 🎤 **Interview answer** out loud, point by point → 🔷 **TypeScript angle**. Full TypeScript + React details are in [1b · TypeScript](01b-typescript.html#typescript-with-react).
 :::
 
 ## Core concepts
 
-### What is React, and why use it? {basic}
+### What is React, and why use it? {basic} {p2}
 
 :::quick
 **React is a JavaScript library for building UIs from reusable components. You describe the UI for the current state; React updates the screen.**
@@ -29,7 +29,7 @@ React questions at 3+ years focus on **why things re-render, how hooks really wo
 - I've used it for all my frontends, including the **three-role VTMS dashboards**.
 :::
 
-### What is the Virtual DOM and reconciliation? {basic}
+### What is the Virtual DOM and reconciliation? {basic} {p2}
 
 :::quick
 **The Virtual DOM is a JavaScript copy of the UI. On a state change, React compares the new copy with the old one and updates only what changed in the real DOM.**
@@ -62,7 +62,7 @@ flowchart LR
 "Is the Virtual DOM always faster?" → "Not faster than perfect hand-written DOM code, but it gives good performance by default while letting us write declarative code."
 :::
 
-### What is JSX? {basic}
+### What is JSX? {basic} {p2}
 
 :::quick
 **JSX is HTML-like syntax inside JavaScript. It compiles into function calls that create React elements.**
@@ -88,7 +88,7 @@ const el2 = jsx("h1", { className: "title", children: ["Hi ", name] });
 TypeScript files with JSX use the **`.tsx`** extension. TypeScript then checks every JSX attribute against the component's props: a missing or wrong prop is a compile error.
 :::
 
-### Props vs state? {basic}
+### Props vs state? {basic} {p2}
 
 :::quick
 **Props = input from the parent, read-only. State = data the component owns and can change; changing it re-renders.**
@@ -113,7 +113,7 @@ TypeScript files with JSX use the **`.tsx`** extension. TypeScript then checks e
 Props get an `interface`: `function Card({ title, price }: CardProps)`. State infers its type from the starting value, or you pass one: `useState<User | null>(null)`.
 :::
 
-### Why are keys important in lists? Why not use the index? {basic}
+### Why are keys important in lists? Why not use the index? {basic} {p2}
 
 :::quick
 **Keys tell React which item is which between renders. Use a stable unique ID, not the array index.**
@@ -136,7 +136,7 @@ Props get an `interface`: `function Card({ title, price }: CardProps)`. State in
 - The index is only acceptable for a **static list** that never changes.
 :::
 
-### Controlled vs uncontrolled components? {basic}
+### Controlled vs uncontrolled components? {basic} {p2}
 
 :::quick
 **Controlled = React state holds the input value (`value` + `onChange`). Uncontrolled = the DOM holds it; you read it with a `ref`.**
@@ -166,7 +166,7 @@ const ref = useRef();
 Typed change handler: `(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)`. Typed ref: `useRef<HTMLInputElement>(null)`.
 :::
 
-### What is lifting state up, and what is prop drilling? {basic}
+### What is lifting state up, and what is prop drilling? {basic} {p2}
 
 :::quick
 **Lifting state up = move shared state to the closest common parent. Prop drilling = passing props through many layers that don't use them.**
@@ -191,7 +191,7 @@ flowchart TB
 - For complex shared state I use **Redux Toolkit**, or I restructure with **`children` composition**.
 :::
 
-### Function components vs class components? {basic}
+### Function components vs class components? {basic} {p2}
 
 :::quick
 **Function components use hooks and are shorter, with no `this`. Classes use lifecycle methods. Modern React is function components.**
@@ -207,7 +207,7 @@ flowchart TB
 
 ## Hooks
 
-### How does useState work? Why is the update not immediate? {basic}
+### How does useState work? Why is the update not immediate? {basic} {p2}
 
 :::quick
 **The setter schedules a re-render; it doesn't change the variable now. Use `setX(prev => …)` when the new value depends on the old one.**
@@ -246,7 +246,7 @@ function addThreeCorrect() {
 `useState(0)` is inferred as `number`. Pass the type when it starts empty: `useState<Retreat[]>([])`, or `useState<User | null>(null)`.
 :::
 
-### Explain useEffect: dependencies and cleanup. {basic}
+### Explain useEffect: dependencies and cleanup. {basic} {p2}
 
 :::quick
 **`useEffect` runs side effects after render. The dependency array decides when it re-runs; the returned function is the cleanup.**
@@ -291,7 +291,7 @@ flowchart LR
 - Don't use effects for values you can calculate during render.
 :::
 
-### How do class lifecycle methods map to hooks? {mid}
+### How do class lifecycle methods map to hooks? {mid} {p2}
 
 :::quick
 **Mount = `useEffect(fn, [])`. Update = `useEffect(fn, [x])`. Unmount = the cleanup function. `shouldComponentUpdate` = `React.memo`.**
@@ -315,7 +315,7 @@ flowchart LR
 - The big difference: hooks **group code by feature**, not by lifecycle phase.
 :::
 
-### What is useRef used for? {basic}
+### What is useRef used for? {basic} {p2}
 
 :::quick
 **`useRef` gives a box (`ref.current`) that survives re-renders and doesn't cause one when changed. Used for DOM access and remembering values.**
@@ -344,7 +344,7 @@ return <input ref={inputRef} />;
 DOM ref: `useRef<HTMLInputElement>(null)` and use `inputRef.current?.focus()`. Value ref: `useRef<number | null>(null)` for a timer ID.
 :::
 
-### useMemo vs useCallback? When should you use them? {mid}
+### useMemo vs useCallback? When should you use them? {mid} {p2}
 
 :::quick
 **`useMemo` caches a value; `useCallback` caches a function. Use them for expensive calculations and for stable props to `React.memo` children.**
@@ -373,7 +373,7 @@ const onToggle = useCallback((id) => dispatch(toggle(id)), [dispatch]);
 TaskFlow's heatmap and weekly charts are computed from the task list. `useMemo` prevents recomputing them every time unrelated state, like an open modal, changes.
 :::
 
-### How does useContext work, and what are its downsides? {mid}
+### How does useContext work, and what are its downsides? {mid} {p2}
 
 :::quick
 **Context shares values (user, theme) without passing props through every level. Downside: every consumer re-renders when the value changes.**
@@ -405,7 +405,7 @@ const useAuth = () => useContext(AuthContext);
 Type it as `createContext<AuthCtx | null>(null)` and make `useAuth()` **throw** if the context is `null`, so components get a non-null type. See [1b · custom hook and Context](01b-typescript.html#how-do-you-type-a-custom-hook-and-context).
 :::
 
-### When would you use useReducer instead of useState? {mid}
+### When would you use useReducer instead of useState? {mid} {p2}
 
 :::quick
 **When state has several related fields or changes through named actions, like a fetch (loading/error/data) or a multi-step form.**
@@ -438,7 +438,7 @@ Type actions as a **discriminated union**, so each `case` knows its payload:
 `type Action = { type: "start" } | { type: "success"; payload: Task[] } | { type: "error"; error: string };`
 :::
 
-### What is a custom hook? Give an example. {mid}
+### What is a custom hook? Give an example. {mid} {p2}
 
 :::quick
 **A function whose name starts with `use` that reuses stateful logic between components, like `useDebounce` or `useFetch`.**
@@ -473,7 +473,7 @@ useEffect(() => { if (debouncedQuery) searchTeachers(debouncedQuery); }, [deboun
 A generic hook keeps the type: `function useDebounce<T>(value: T, delay = 300): T`.
 :::
 
-### What are the rules of hooks? Why do they exist? {basic}
+### What are the rules of hooks? Why do they exist? {basic} {p2}
 
 :::quick
 **Call hooks only at the top level (not in loops or conditions), and only in components or custom hooks.**
@@ -492,7 +492,7 @@ A generic hook keeps the type: `function useDebounce<T>(value: T, delay = 300): 
 - The **ESLint plugin** catches these mistakes.
 :::
 
-### useEffect vs useLayoutEffect? {adv}
+### useEffect vs useLayoutEffect? {adv} {p3}
 
 :::quick
 **`useEffect` runs after the browser paints (default). `useLayoutEffect` runs before paint, for measuring layout without flicker.**
@@ -514,7 +514,7 @@ A generic hook keeps the type: `function useDebounce<T>(value: T, delay = 300): 
 
 ## Rendering & performance
 
-### When does a component re-render? {mid}
+### When does a component re-render? {mid} {p2}
 
 :::quick
 **When its state changes, when its parent re-renders, or when a context it uses changes.**
@@ -541,7 +541,7 @@ flowchart TB
 - For heavy components I use **`React.memo`** with stable props from **`useMemo` and `useCallback`**.
 :::
 
-### What is React.memo? {mid}
+### What is React.memo? {mid} {p2}
 
 :::quick
 **`React.memo` skips re-rendering a component if its props are shallow-equal to last time.**
@@ -565,7 +565,7 @@ If you pass a new object or a new arrow function on every render (`onToggle={() 
 - I confirm with the **React DevTools Profiler** first that they really re-render needlessly.
 :::
 
-### How do you optimise a slow React app? {adv}
+### How do you optimise a slow React app? {adv} {p3}
 
 :::quick
 **Measure first (React Profiler, Lighthouse), then fix the actual cause: re-renders, bundle size, long lists, heavy work or slow APIs.**
@@ -593,7 +593,7 @@ flowchart LR
 - At **Snowa**, lazy loading and code splitting noticeably improved the dashboard's initial load.
 :::
 
-### What is code splitting / lazy loading? {mid}
+### What is code splitting / lazy loading? {mid} {p2}
 
 :::quick
 **Load parts of the app only when needed, with `React.lazy(() => import(...))` and `Suspense` for a loading fallback.**
@@ -618,7 +618,7 @@ const Reports = React.lazy(() => import("./pages/Reports"));
 
 ## State management
 
-### Context vs Redux (Redux Toolkit): when do you use each? {mid}
+### Context vs Redux (Redux Toolkit): when do you use each? {mid} {p2}
 
 :::quick
 **Context for small, rarely changing global values (user, theme). Redux Toolkit for large, frequently updated shared state.**
@@ -641,7 +641,7 @@ const Reports = React.lazy(() => import("./pages/Reports"));
 - I also get **DevTools** for debugging, and **`createAsyncThunk` or RTK Query** for API calls.
 :::
 
-### Server state vs client state: what are React Query / RTK Query for? {mid}
+### Server state vs client state: what are React Query / RTK Query for? {mid} {p2}
 
 :::quick
 **Server state = data from the API (tasks, bookings). Client state = UI-only data (open modal, selected tab). Query libraries manage server state: caching, refetching and loading states.**
@@ -674,7 +674,7 @@ const { data, isLoading, error } = useQuery({
 `useQuery<Retreat[]>` (or a typed `queryFn` that returns `Promise<Retreat[]>`) makes `data` typed as `Retreat[] | undefined`.
 :::
 
-### Explain the Redux / Redux Toolkit data flow. {mid}
+### Explain the Redux / Redux Toolkit data flow. {mid} {p2}
 
 :::quick
 **Component dispatches an action → reducer returns new state → store updates → components read it with `useSelector`.**
@@ -717,7 +717,7 @@ const tasksSlice = createSlice({
 Redux Toolkit is written in TypeScript. Export `type RootState = ReturnType<typeof store.getState>` and `type AppDispatch = typeof store.dispatch`, then create typed hooks: `useAppSelector`, `useAppDispatch`.
 :::
 
-### How did you implement optimistic updates (TaskFlow)? {mid}
+### How did you implement optimistic updates (TaskFlow)? {mid} {p2}
 
 :::quick
 **Update the UI immediately, call the API, and roll back to the saved previous value if it fails.**
@@ -732,12 +732,12 @@ Redux Toolkit is written in TypeScript. Export `type RootState = ReturnType<type
 :::
 
 :::proj
-See Doc 9 → TaskFlow for the full diagram and follow-ups.
+See My projects → TaskFlow for the full diagram and follow-ups.
 :::
 
 ## Data fetching, forms & routing
 
-### How do you fetch data correctly in React? (loading, error, race conditions) {mid}
+### How do you fetch data correctly in React? (loading, error, race conditions) {mid} {p2}
 
 :::quick
 **Always handle loading, success and error. Abort the old request in the effect cleanup so a slow old response can't overwrite new data.**
@@ -769,7 +769,7 @@ function useTasks(status) {
 - In bigger apps I prefer **RTK Query or React Query**, which add caching and refetching out of the box.
 :::
 
-### How do you build protected routes? {mid}
+### How do you build protected routes? {mid} {p2}
 
 :::quick
 **Wrap private pages in a `ProtectedRoute` that checks the user and role and redirects to login. Real security is on the backend.**
@@ -799,7 +799,7 @@ function ProtectedRoute({ roles, children }) {
 Saying that frontend route guards are "security". They aren't; anyone can call the API directly.
 :::
 
-### How do you handle forms and validation? {basic}
+### How do you handle forms and validation? {basic} {p2}
 
 :::quick
 **Small forms: controlled inputs + validate on submit. Big forms: React Hook Form + Zod/Yup. Always validate again on the server.**
@@ -819,7 +819,7 @@ With Zod, one schema can validate the **form** in React (`zodResolver`) and the 
 
 ## Advanced & modern React
 
-### What is an error boundary? {mid}
+### What is an error boundary? {mid} {p2}
 
 :::quick
 **A component that catches rendering errors in its children and shows a fallback UI instead of a blank screen.**
@@ -844,7 +844,7 @@ class ErrorBoundary extends React.Component {
 - It **doesn't catch** errors in **event handlers or async code**; I handle those with `try/catch`.
 :::
 
-### What's new in React 18 and 19? {adv}
+### What's new in React 18 and 19? {adv} {p3}
 
 :::quick
 **18: automatic batching, concurrent rendering, `useTransition`. 19: Actions for forms, `use()`, `ref` as a prop, stable Server Components.**
@@ -871,7 +871,7 @@ class ErrorBoundary extends React.Component {
 - **VTMS is built on React 19.**
 :::
 
-### CSR vs SSR vs SSG? What is hydration? {mid}
+### CSR vs SSR vs SSG? What is hydration? {mid} {p2}
 
 :::quick
 **CSR = built in the browser (dashboards). SSR = built on the server per request (SEO, fresh data). SSG = built at build time (blogs). Hydration = React makes server HTML interactive.**
@@ -896,7 +896,7 @@ class ErrorBoundary extends React.Component {
 - For a **marketplace**, I'd render public listing pages with **SSR or SSG** for SEO, and keep the dashboard client-side.
 :::
 
-### Why do effects run twice in development? (StrictMode) {mid}
+### Why do effects run twice in development? (StrictMode) {mid} {p2}
 
 :::quick
 **StrictMode mounts, unmounts and re-mounts components in development only, to expose effects that are missing cleanup.**
@@ -910,11 +910,11 @@ class ErrorBoundary extends React.Component {
 - If running twice causes a bug, like a **double subscription**, the effect's **cleanup is missing**.
 :::
 
-### How do you test React components? {mid}
+### How do you test React components? {mid} {p2}
 
 :::quick
 **React Testing Library + Jest/Vitest: test behaviour like a user (find by label or role, type, click, check the screen), and mock APIs with MSW.**
-**Why it matters:** testing is a "good to have" for the Kochi role.
+**Why it matters:** testing is a "good to have" in most job descriptions, and you have real tests to talk about.
 :::
 
 **📖 Explanation**
@@ -934,7 +934,7 @@ expect(await screen.findByText(/welcome/i)).toBeInTheDocument();
 - I focus tests on important flows like **login, forms and permissions**.
 :::
 
-### How do you structure a React + TypeScript project? {mid}
+### How do you structure a React + TypeScript project? {mid} {p2}
 
 :::quick
 **Group by feature (`features/bookings/` with its components, hooks, API calls and types), plus shared `components/`, `hooks/` and `lib/`.**
@@ -965,7 +965,7 @@ src/
 
 These are pure-logic versions of things React does internally. You can run them right here.
 
-### Practice 1: Write shallowEqual (how React.memo compares props) {mid}
+### Practice 1: Write shallowEqual (how React.memo compares props) {mid} {p2}
 
 Return `true` if two objects have the same keys and each value is `===` equal (top level only).
 
@@ -1005,7 +1005,7 @@ function shallowEqual(a, b) {
 **Explain it:** this is why `React.memo` fails when you pass a new arrow function each render: two different function objects are never equal.
 :::
 
-### Practice 2: Write a todo reducer {basic}
+### Practice 2: Write a todo reducer {basic} {p2}
 
 Handle `add`, `toggle` and `remove` **without mutating** the state.
 
@@ -1052,7 +1052,7 @@ function todosReducer(state, action) {
 **Explain it:** every case returns a **new** array or object, so React and Redux can detect the change by reference.
 :::
 
-### Practice 3: Build a mini Redux store {adv}
+### Practice 3: Build a mini Redux store {adv} {p3}
 
 `createStore(reducer, initialState)` returns `{ getState, dispatch, subscribe }`. `subscribe` returns an unsubscribe function.
 
@@ -1099,7 +1099,7 @@ function createStore(reducer, initialState) {
 **Explain it:** this is the core of Redux: a closure, a pure reducer and the observer pattern. `useSelector` is basically a subscription that re-renders when the selected value changes.
 :::
 
-### Practice 4: Paginate a list (for a dashboard table) {basic}
+### Practice 4: Paginate a list (for a dashboard table) {basic} {p2}
 
 `paginate(items, page, pageSize)` returns `{ data, totalPages, hasNext, hasPrev }`. Pages start at 1.
 
@@ -1136,7 +1136,7 @@ function paginate(items, page, pageSize) {
 **Explain it:** on the server, the same idea becomes `LIMIT … OFFSET …` in SQL or `skip((page-1)*limit).limit(limit)` in MongoDB.
 :::
 
-### Practice 5: Filter and sort teachers for a search box {mid}
+### Practice 5: Filter and sort teachers for a search box {mid} {p2}
 
 `searchTeachers(list, query, sortBy)`: case-insensitive match on `name` or `subject`, then sort by `sortBy` descending (for example `score`).
 

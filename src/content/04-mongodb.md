@@ -4,7 +4,7 @@ MongoDB questions at 3+ years focus on **schema design (embed vs reference), ind
 
 ## Basics
 
-### What is MongoDB, and how is it different from a SQL database? {basic}
+### What is MongoDB, and how is it different from a SQL database? {basic} {p2}
 
 MongoDB is a **document database**: data is stored as **JSON-like documents (BSON)** inside **collections**, with a **flexible schema**.
 
@@ -21,7 +21,7 @@ MongoDB is a **document database**: data is stored as **JSON-like documents (BSO
 "MongoDB stores data as JSON-like documents in collections, so a document can hold nested objects and arrays, like a teacher with their subjects and weekly availability slots in one record. The schema is flexible, which makes development fast, but I still enforce structure with Mongoose schemas. Compared with SQL, relationships are modelled by embedding or referencing instead of joins by default."
 :::
 
-### What is BSON and ObjectId? {basic}
+### What is BSON and ObjectId? {basic} {p2}
 
 - **BSON:** binary JSON. Faster to scan, and supports extra types like `Date`, `ObjectId`, `Decimal128` and binary data.
 - **ObjectId:** a 12-byte default `_id`: **timestamp + random value + counter**. It's unique without a central server and roughly sortable by creation time.
@@ -30,7 +30,7 @@ MongoDB is a **document database**: data is stored as **JSON-like documents (BSO
 "MongoDB stores documents as BSON, a binary form of JSON with extra types like dates and ObjectIds. Every document has an `_id`, by default an ObjectId, which contains a creation timestamp plus random and counter bytes, so it's unique across machines and roughly ordered by creation time. I can even get the creation date from it with `getTimestamp()`."
 :::
 
-### Which CRUD operators do you use most? {basic}
+### Which CRUD operators do you use most? {basic} {p2}
 
 ```js
 // Read
@@ -52,7 +52,7 @@ Stat.updateOne({ user: id, day }, { $inc: { done: 1 } }, { upsert: true });
 
 ## Mongoose
 
-### What is Mongoose, and why use it? {basic}
+### What is Mongoose, and why use it? {basic} {p2}
 
 An **ODM (Object Data Modeling) library** for MongoDB in Node: schemas, validation, middleware, population and a nicer query API.
 
@@ -69,7 +69,7 @@ const userSchema = new Schema({
 "Mongoose gives structure to MongoDB in a Node app: I define schemas with types, required fields, enums and defaults, and it validates data before saving. It also adds middleware hooks, virtuals, `populate` for references and automatic timestamps. For example, I mark the password field with `select: false` so it's never returned unless I ask for it explicitly."
 :::
 
-### What are Mongoose middleware (hooks)? {mid}
+### What are Mongoose middleware (hooks)? {mid} {p2}
 
 ```js
 userSchema.pre("save", async function (next) {
@@ -83,7 +83,7 @@ userSchema.pre("save", async function (next) {
 "Mongoose middleware runs before or after operations like save, validate or find. The classic use is a `pre('save')` hook that hashes the password, but only if it was modified, so updating a user's name doesn't re-hash it. One catch: `updateOne` and `findOneAndUpdate` don't trigger save hooks, so I'm careful about which method I use."
 :::
 
-### What is populate()? How is it different from $lookup? {mid}
+### What is populate()? How is it different from $lookup? {mid} {p2}
 
 ```js
 const classSchema = new Schema({ teacher: { type: Schema.Types.ObjectId, ref: "Teacher" } });
@@ -99,13 +99,13 @@ await Class.find().populate("teacher", "name subjects");
 "`populate` replaces a referenced ObjectId with the actual document. It's convenient, but under the hood Mongoose runs a second query. `$lookup` is a real join inside the aggregation pipeline, done by the database in one round trip, and I can filter or group on the joined data. For simple screens I use `populate`; for reports and analytics I use `$lookup`."
 :::
 
-### What does .lean() do? {mid}
+### What does .lean() do? {mid} {p2}
 
 :::say
 "By default Mongoose returns full documents with getters, setters and methods like `save`. `.lean()` returns plain JavaScript objects, which is much faster and uses less memory. I use it for read-only API responses and lists, but not when I need to modify and save the document afterwards."
 :::
 
-### What are virtuals? {basic}
+### What are virtuals? {basic} {p2}
 
 ```js
 classSchema.virtual("endsAt").get(function () {
@@ -119,7 +119,7 @@ classSchema.virtual("endsAt").get(function () {
 
 ## Schema design
 
-### Embed vs reference: how do you decide? {mid}
+### Embed vs reference: how do you decide? {mid} {p2}
 
 ```mermaid
 flowchart TB
@@ -144,7 +144,7 @@ flowchart TB
 VTMS: subjects, languages and availability fit inside the teacher document (embed). Classes, bookings and feedback are separate collections referencing teacher and school IDs (reference).
 :::
 
-### What are some MongoDB schema design patterns? {adv}
+### What are some MongoDB schema design patterns? {adv} {p3}
 
 | Pattern | Idea | Example |
 |---|---|---|
@@ -158,7 +158,7 @@ VTMS: subjects, languages and availability fit inside the teacher document (embe
 "Beyond embed versus reference, I use patterns like extended reference, copying a teacher's name into a class document so lists don't need a join; the computed pattern, storing daily totals instead of recalculating; and the bucket pattern for many small time-series records. The trade-off is always duplication versus read speed, so I duplicate only data that rarely changes."
 :::
 
-### How would you design the schema for VTMS? {mid}
+### How would you design the schema for VTMS? {mid} {p2}
 
 ```mermaid
 erDiagram
@@ -196,7 +196,7 @@ erDiagram
 
 ## Indexes
 
-### What is an index, and why is it important? {basic}
+### What is an index, and why is it important? {basic} {p2}
 
 Without an index, MongoDB scans **every document** (a **COLLSCAN**). With an index (a sorted **B-tree**), it jumps straight to matching documents (**IXSCAN**).
 
@@ -211,7 +211,7 @@ flowchart LR
 "An index is a sorted data structure, a B-tree, on one or more fields, so MongoDB can find matching documents without scanning the whole collection. It makes reads much faster, but every index costs memory and slows down writes slightly, because it must be updated on each insert. So I index the fields my real queries filter and sort on, and verify with `explain()`."
 :::
 
-### Compound indexes and the ESR rule {adv}
+### Compound indexes and the ESR rule {adv} {p3}
 
 A **compound index** covers several fields, and **field order matters**. Follow **ESR**:
 
@@ -236,7 +236,7 @@ taskSchema.index({ user: 1, status: 1, createdAt: -1 });
 TaskFlow: compound index on `{ user, createdAt }` for per-user date-range analytics. At Snowa: compound indexes on high-traffic collections behind the dashboard.
 :::
 
-### What other index types are there? {mid}
+### What other index types are there? {mid} {p3}
 
 | Index | Use |
 |---|---|
@@ -251,7 +251,7 @@ TaskFlow: compound index on `{ user, createdAt }` for per-user date-range analyt
 "Besides normal and compound indexes, I use unique indexes to prevent duplicates like emails, TTL indexes to auto-expire data like OTPs or one-time pairing codes, partial indexes to index only active records, and text indexes for simple search. Indexing an array field automatically creates a multikey index, so a query like 'teachers who teach Maths' is fast."
 :::
 
-### How do you check whether a query uses an index? {mid}
+### How do you check whether a query uses an index? {mid} {p2}
 
 ```js
 await Task.find({ user: id }).sort({ createdAt: -1 }).explain("executionStats");
@@ -265,7 +265,7 @@ await Task.find({ user: id }).sort({ createdAt: -1 }).explain("executionStats");
 
 ## Aggregation
 
-### What is the aggregation pipeline? {mid}
+### What is the aggregation pipeline? {mid} {p2}
 
 A sequence of **stages**; each stage transforms the documents and passes the result to the next.
 
@@ -291,7 +291,7 @@ Task.aggregate([
 "How do you make a pipeline fast?" → "Put `$match` (and `$sort`) first so they can use indexes, reduce fields early with `$project`, and avoid `$lookup` on huge collections without an index on the joined field."
 :::
 
-### Which aggregation stages should you know? {mid}
+### Which aggregation stages should you know? {mid} {p2}
 
 | Stage | Does |
 |---|---|
@@ -308,7 +308,7 @@ Task.aggregate([
 "The ones I use most are `$match`, `$group`, `$project`, `$sort`, `$lookup` and `$unwind`. `$unwind` splits an array into separate documents, for example to count classes per subject. `$facet` is handy for paginated results, because one query returns the page of data and the total count together."
 :::
 
-### Category breakdown with $unwind (example) {mid}
+### Category breakdown with $unwind (example) {mid} {p2}
 
 ```js
 // Count classes per subject across all teachers
@@ -325,7 +325,7 @@ Teacher.aggregate([
 
 ## Transactions, consistency & scaling
 
-### Are MongoDB operations atomic? When do you need transactions? {adv}
+### Are MongoDB operations atomic? When do you need transactions? {adv} {p3}
 
 - Every operation on a **single document** is **atomic**, including nested fields and arrays.
 - **Multi-document transactions** (on replica sets) give ACID across documents.
@@ -346,7 +346,7 @@ await session.withTransaction(async () => {
 "How do you prevent two schools booking the last slot at the same time?" → "A conditional atomic update: only decrement capacity where `capacityLeft > 0`. If it matched zero documents, the slot is gone."
 :::
 
-### What are replica sets and sharding? {mid}
+### What are replica sets and sharding? {mid} {p3}
 
 ```mermaid
 flowchart LR
@@ -364,13 +364,13 @@ flowchart LR
 "A replica set is several copies of the same data: one primary takes writes, and secondaries replicate it. If the primary fails, a secondary is automatically elected, giving high availability. Sharding splits data across machines by a shard key, so you can scale beyond one server. Choosing the shard key is critical: it should spread writes evenly and match common queries. My projects run on Atlas replica sets; I haven't needed sharding at that scale."
 :::
 
-### What are write concern and read preference? {adv}
+### What are write concern and read preference? {adv} {p3}
 
 :::say
 "Write concern controls how many replicas must confirm a write before it's considered successful; `w: 'majority'` is safer but slightly slower. Read preference controls where reads go: the primary for the latest data, or secondaries to spread load, accepting that data may be slightly behind. For important data like bookings, I use majority writes and primary reads."
 :::
 
-### Skip/limit vs cursor (range) pagination? {mid}
+### Skip/limit vs cursor (range) pagination? {mid} {p2}
 
 ```js
 // Offset: simple, but slow for deep pages (it still walks over skipped docs)
@@ -384,7 +384,7 @@ Task.find({ ...q, _id: { $lt: lastSeenId } }).sort({ _id: -1 }).limit(20);
 "Skip-and-limit is easy and supports jumping to page numbers, but MongoDB still has to walk past all skipped documents, so page 5,000 is slow. Cursor pagination remembers the last item's ID or date and asks for items after it, which uses the index and stays fast at any depth. That's what infinite scroll and activity feeds should use."
 :::
 
-### Common MongoDB performance mistakes? {mid}
+### Common MongoDB performance mistakes? {mid} {p2}
 
 :::say
 "Missing or wrong indexes; returning whole documents instead of projecting the needed fields; loading data into Node and looping instead of using aggregation; N+1 queries with `populate` inside loops; deep skip-pagination; unbounded arrays that grow toward the 16 MB limit; and not using `.lean()` for read-only queries. I check slow queries with `explain` and fix the biggest ones first."
@@ -394,7 +394,7 @@ Task.find({ ...q, _id: { $lt: lastSeenId } }).sort({ _id: -1 }).limit(20);
 
 These simulate what MongoDB does, so you understand queries deeply.
 
-### Practice 1: Write a mini find() filter {mid}
+### Practice 1: Write a mini find() filter {mid} {p2}
 
 `matches(doc, query)` supports exact values plus `$gt`, `$lt`, `$in` and `$ne`. All conditions must match (AND).
 
@@ -440,7 +440,7 @@ function matches(doc, query) {
 **Explain it:** MongoDB applies the same per-field operator logic. Without an index, it does this for **every** document (COLLSCAN).
 :::
 
-### Practice 2: Implement $group with $sum {mid}
+### Practice 2: Implement $group with $sum {mid} {p2}
 
 `groupSum(docs, key, field)` returns `[{ _id, total }]`, sorted by `total` descending.
 
@@ -476,7 +476,7 @@ function groupSum(docs, key, field) {
 **Explain it:** the equivalent pipeline is `[{ $group: { _id: "$cat", total: { $sum: "$mins" } } }, { $sort: { total: -1 } }]`.
 :::
 
-### Practice 3: Implement $lookup (a join) {mid}
+### Practice 3: Implement $lookup (a join) {mid} {p2}
 
 `lookup(classes, teachers, "teacherId", "_id", "teacher")` adds a `teacher` array to each class with the matching teacher(s). Make it O(n + m), not O(n × m).
 
@@ -519,7 +519,7 @@ function lookup(local, foreign, localField, foreignField, as) {
 **Explain it:** building the Map is like having an index on the foreign field. Without it, each lookup scans the whole foreign collection (O(n × m)), which is why `$lookup` needs an index on the joined field.
 :::
 
-### Practice 4: Cursor-based pagination {mid}
+### Practice 4: Cursor-based pagination {mid} {p2}
 
 `nextPage(items, afterId, limit)`: items are sorted by `id` ascending. Return up to `limit` items with `id > afterId` (or from the start if `afterId` is `null`), plus `nextCursor` (the last returned id, or `null` if there are no more).
 

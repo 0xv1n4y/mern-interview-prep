@@ -7,12 +7,12 @@ Every full-stack interview starts here. Strong JavaScript makes **TypeScript, Re
 1. **⚡ Quick answer:** read it, then close your eyes and say it. This is your 10-second answer.
 2. **📖 Explanation:** read it once to understand *why*.
 3. **🎤 Interview answer:** say the points out loud, in your own words, in order.
-4. **🔷 TypeScript angle:** for the TypeScript interview (Kochi role). Read it after the JavaScript part.
+4. **🔷 TypeScript angle:** for TypeScript questions (most job descriptions now ask for TypeScript). Read it after the JavaScript part.
 :::
 
 ## Basics
 
-### What is the difference between var, let and const? {basic}
+### What is the difference between var, let and const? {basic} {p2}
 
 :::quick
 **`var` is function-scoped; `let` and `const` are block-scoped. `const` can't be reassigned.**
@@ -55,7 +55,7 @@ Saying "`const` makes an object immutable." It doesn't. Use `Object.freeze()` fo
 TypeScript infers a **narrower type** from `const`: `const role = "admin"` has the type `"admin"`, while `let role = "admin"` has the type `string`. `as const` makes a whole object or array read-only with literal types.
 :::
 
-### What are the data types in JavaScript? Primitive vs reference? {basic}
+### What are the data types in JavaScript? Primitive vs reference? {basic} {p2}
 
 :::quick
 **7 primitives (string, number, bigint, boolean, undefined, null, symbol) are copied by value. Objects, arrays and functions are copied by reference.**
@@ -103,7 +103,7 @@ const obj2 = obj1; obj2.name = "V"; // obj1.name is "V" too: same object
 TypeScript adds its own types on top: `any` (switches checking off), `unknown` (safe "could be anything"), `never` (can't happen), `void` (returns nothing), plus tuples, enums and literal types. The JavaScript runtime types stay the same.
 :::
 
-### What is the difference between == and ===? {basic}
+### What is the difference between == and ===? {basic} {p2}
 
 :::quick
 **`===` checks value and type. `==` converts types first (coercion).**
@@ -133,7 +133,7 @@ null === undefined// false
 TypeScript catches many of these at compile time: comparing a `number` with a `string` gives the error "This comparison appears to be unintentional because the types have no overlap".
 :::
 
-### What is the difference between null and undefined? {basic}
+### What is the difference between null and undefined? {basic} {p2}
 
 :::quick
 **`undefined` = no value assigned yet (JavaScript sets it). `null` = empty on purpose (you set it).**
@@ -161,7 +161,7 @@ let user = null; // "no user yet", on purpose
 With `strictNullChecks` on (part of `"strict": true`), a variable of type `string` **can't** be `null` or `undefined`. You must write `string | null`, and TypeScript forces you to check before using it. This removes most "cannot read property of undefined" crashes.
 :::
 
-### What is hoisting? What is the Temporal Dead Zone (TDZ)? {basic}
+### What is hoisting? What is the Temporal Dead Zone (TDZ)? {basic} {p2}
 
 :::quick
 **Hoisting = declarations are processed before the code runs. `let`/`const` exist but can't be used before their line (the TDZ).**
@@ -193,7 +193,7 @@ function greet() { console.log("hi"); }
 - That's safer: the bug shows up immediately instead of silently giving `undefined`.
 :::
 
-### What is scope and lexical scope? What is the scope chain? {basic}
+### What is scope and lexical scope? What is the scope chain? {basic} {p2}
 
 :::quick
 **Scope = where a variable is visible. Lexical scope = a function sees variables from where it was *written*.**
@@ -221,7 +221,7 @@ flowchart TB
 
 ## Functions
 
-### What is a closure? {mid}
+### What is a closure? {mid} {p2}
 
 :::quick
 **A closure is a function that remembers the variables from where it was created, even after that outer function has finished.**
@@ -270,7 +270,7 @@ In React, a **stale closure** is a common bug: a `setInterval` inside `useEffect
 - "Can closures cause memory leaks?" → yes, if they hold large objects and are never released (for example, listeners never removed).
 :::
 
-### How does the this keyword work? {mid}
+### How does the this keyword work? {mid} {p2}
 
 :::quick
 **`this` depends on *how* a function is called. Arrow functions don't have their own `this`; they take it from the surrounding code.**
@@ -309,7 +309,7 @@ const user = {
 TypeScript's `noImplicitThis` option (part of `strict`) gives an error when `this` would be `any`, and you can declare it: `function handler(this: HTMLButtonElement) { … }`.
 :::
 
-### What is the difference between call, apply and bind? {mid}
+### What is the difference between call, apply and bind? {mid} {p2}
 
 :::quick
 **All three set `this`. `call` and `apply` run the function now (`apply` takes an array); `bind` returns a new function for later.**
@@ -340,7 +340,7 @@ const later = greet.bind(me); later("Hey"); // "Hey, Vinay"
 - Memory trick: **A**pply = **A**rray, **C**all = **C**omma.
 :::
 
-### Arrow functions vs regular functions? {basic}
+### Arrow functions vs regular functions? {basic} {p2}
 
 :::quick
 **Arrow functions are shorter and have no own `this` or `arguments`, and can't be used with `new`.**
@@ -364,7 +364,7 @@ const later = greet.bind(me); later("Hey"); // "Hey, Vinay"
 - I use arrows for **callbacks, array methods and React components**, and regular functions for **object methods** that need their own `this`.
 :::
 
-### What are higher-order functions and callbacks? {basic}
+### What are higher-order functions and callbacks? {basic} {p2}
 
 :::quick
 **A callback is a function passed into another function. A higher-order function takes or returns a function.**
@@ -388,7 +388,7 @@ const later = greet.bind(me); later("Hey"); // "Hey, Vinay"
 Typing a callback: `function retry(fn: () => Promise<Response>, times: number)`. TypeScript then checks that every callback passed in has the right shape.
 :::
 
-### What is currying? {mid}
+### What is currying? {mid} {p2}
 
 :::quick
 **Currying turns `f(a, b)` into `f(a)(b)`: each call takes one argument and returns the next function.**
@@ -419,7 +419,7 @@ Role-based access in VTMS is a natural example: `requireRole("admin")` returns `
 
 ## Objects & arrays
 
-### What is the difference between shallow copy and deep copy? {mid}
+### What is the difference between shallow copy and deep copy? {mid} {p2}
 
 :::quick
 **A shallow copy copies only the top level (nested objects are still shared). A deep copy copies everything.**
@@ -458,7 +458,7 @@ flowchart LR
 - In React, I update nested state by **spreading each level I change**; Redux Toolkit does this for me with Immer.
 :::
 
-### Explain map, filter, reduce and forEach. {basic}
+### Explain map, filter, reduce and forEach. {basic} {p2}
 
 :::quick
 **`map` transforms, `filter` selects, `reduce` combines into one value, `forEach` only runs side effects (returns nothing).**
@@ -498,7 +498,7 @@ TaskFlow's analytics (completion totals and category breakdown) is `filter` + `r
 TypeScript infers the result types: `tasks.map(t => t.mins)` is `number[]`. For `reduce`, give the starting value a type: `reduce<Record<string, Task[]>>((acc, t) => …, {})`.
 :::
 
-### What are destructuring, spread and rest? {basic}
+### What are destructuring, spread and rest? {basic} {p2}
 
 :::quick
 **Destructuring unpacks values, spread `...` expands them, rest `...` collects the remaining ones.**
@@ -532,7 +532,7 @@ function sum(...nums) { return nums.reduce((a, b) => a + b, 0); }
 `Omit<User, "password">` describes `safeUser`'s type, so TypeScript guarantees the password can't be sent back by mistake.
 :::
 
-### What are prototypes and prototypal inheritance? {mid}
+### What are prototypes and prototypal inheritance? {mid} {p2}
 
 :::quick
 **Every object links to a prototype object. If a property isn't found, JavaScript looks up the prototype chain.**
@@ -559,7 +559,7 @@ dog.speak(); // "..." found on the prototype
 - **ES6 classes** are just cleaner syntax over the same mechanism.
 :::
 
-### What are ES6 classes? {basic}
+### What are ES6 classes? {basic} {p2}
 
 :::quick
 **Cleaner syntax over prototypes: `constructor`, methods, `extends`, `super`, `static` and `#private` fields.**
@@ -599,7 +599,7 @@ class AppError extends Error {
 Note: TypeScript's `private` is checked only at compile time; JavaScript's `#private` is enforced at runtime.
 :::
 
-### What are optional chaining (?.) and nullish coalescing (??)? {basic}
+### What are optional chaining (?.) and nullish coalescing (??)? {basic} {p2}
 
 :::quick
 **`?.` reads nested properties safely (returns `undefined` instead of crashing). `??` gives a default only for `null`/`undefined`.**
@@ -621,7 +621,7 @@ const count2 = 0 ?? 10;  // 0   (?? keeps 0 ✅)
 - `||` also replaces `0` and empty strings, which is wrong for values like a **page number or a count**.
 :::
 
-### Map and Set vs object and array? {mid}
+### Map and Set vs object and array? {mid} {p2}
 
 :::quick
 **`Map` is a key-value store with any key type and a fast `.size`. `Set` stores unique values.**
@@ -650,7 +650,7 @@ const cache = new Map(); cache.set(userObj, data);
 - I use plain objects for **fixed-shape data** (like JSON) and Map/Set for **lookups and caches**.
 :::
 
-### What are pure functions and immutability? {basic}
+### What are pure functions and immutability? {basic} {p2}
 
 :::quick
 **A pure function returns the same output for the same input and changes nothing outside itself. Immutability = create new data instead of changing the old.**
@@ -675,7 +675,7 @@ const addTask = (list, task) => [...list, task];
 
 ## Async JavaScript
 
-### Explain the event loop. {mid}
+### Explain the event loop. {mid} {p2}
 
 :::quick
 **JavaScript runs one thing at a time on the call stack. Slow work goes to the browser/Node; its callback waits in a queue, and the event loop runs it when the stack is empty. Promises (microtasks) go before timers (macrotasks).**
@@ -718,7 +718,7 @@ console.log("4");
 This is why Node handles many requests on one thread: while the server waits for PostgreSQL or MongoDB, the thread serves other requests. It's also why a heavy CPU loop in a route handler would block **every** user.
 :::
 
-### What is the difference between microtasks and macrotasks? {adv}
+### What is the difference between microtasks and macrotasks? {adv} {p3}
 
 :::quick
 **Microtasks = promise callbacks and `await` continuations. Macrotasks = `setTimeout`, I/O and events. All microtasks run before the next macrotask.**
@@ -750,7 +750,7 @@ Promise.resolve().then(() => {
 - In Node, **`process.nextTick`** runs even before other microtasks.
 :::
 
-### Callbacks vs Promises vs async/await? {basic}
+### Callbacks vs Promises vs async/await? {basic} {p2}
 
 :::quick
 **Callbacks nest into "callback hell". Promises chain with one `.catch`. `async/await` is built on promises and reads like normal code.**
@@ -786,7 +786,7 @@ async function load(id) {
 An `async` function always returns `Promise<T>`: `async function getUser(id: string): Promise<User>`. Forgetting `await` is caught by TypeScript, because a `Promise<User>` doesn't have a `.name` property.
 :::
 
-### Explain Promise.all, allSettled, race and any. {mid}
+### Explain Promise.all, allSettled, race and any. {mid} {p2}
 
 :::quick
 **`all` = all must succeed (fails fast). `allSettled` = wait for all, success or fail. `race` = first to finish. `any` = first success.**
@@ -819,7 +819,7 @@ const [user, tasks, stats] = await Promise.all([getUser(), getTasks(), getStats(
 In a dashboard, loading the profile, upcoming classes and notifications with `Promise.all` instead of three sequential `await`s cuts the wait time to the slowest single call.
 :::
 
-### How do you handle errors in async/await? {basic}
+### How do you handle errors in async/await? {basic} {p2}
 
 :::quick
 **Wrap `await` in `try/catch`. In Express, use an `asyncHandler` wrapper so errors reach one central error middleware.**
@@ -852,7 +852,7 @@ Forgetting `await` (you get a pending Promise instead of data), or an unhandled 
 In a `catch` block, the error's type is **`unknown`** (with `strict`). Check it before use: `if (err instanceof Error) console.error(err.message)`.
 :::
 
-### How do you call an API with fetch, and cancel it? {mid}
+### How do you call an API with fetch, and cancel it? {mid} {p2}
 
 :::quick
 **`fetch` returns a promise; check `res.ok` yourself because it doesn't reject on 404/500. Cancel with `AbortController`.**
@@ -886,7 +886,7 @@ controller.abort();   // e.g. in a React useEffect cleanup
 
 ## Browser & performance
 
-### What is debouncing vs throttling? {mid}
+### What is debouncing vs throttling? {mid} {p2}
 
 :::quick
 **Debounce = wait until events stop, then run once (search box). Throttle = run at most once every X ms (scroll).**
@@ -941,7 +941,7 @@ function debounce<A extends unknown[]>(fn: (...args: A) => void, delay: number) 
 ```
 :::
 
-### Explain event bubbling, capturing and delegation. {mid}
+### Explain event bubbling, capturing and delegation. {mid} {p2}
 
 :::quick
 **Events travel down (capturing), then back up (bubbling). Delegation = one listener on the parent, check `event.target`.**
@@ -969,7 +969,7 @@ document.getElementById("list").addEventListener("click", (e) => {
 - `stopPropagation` stops the bubbling; `preventDefault` stops the browser's default action, like a form submit.
 :::
 
-### localStorage vs sessionStorage vs cookies? {basic}
+### localStorage vs sessionStorage vs cookies? {basic} {p2}
 
 :::quick
 **localStorage persists, sessionStorage ends with the tab, cookies are small and sent to the server with every request.**
@@ -992,7 +992,7 @@ document.getElementById("list").addEventListener("click", (e) => {
 - For **auth tokens**, I prefer an **HttpOnly, Secure cookie**: JavaScript can't read it, so an XSS attack can't steal it.
 :::
 
-### How does garbage collection work? What causes memory leaks? {adv}
+### How does garbage collection work? What causes memory leaks? {adv} {p3}
 
 :::quick
 **The engine frees memory nobody can reach any more (mark-and-sweep). Leaks happen when we keep references by accident.**
@@ -1023,7 +1023,7 @@ useEffect(() => {
 - In React I always return a **cleanup function** from `useEffect` to clear timers and subscriptions.
 :::
 
-### ES Modules vs CommonJS? {mid}
+### ES Modules vs CommonJS? {mid} {p2}
 
 :::quick
 **CommonJS = `require`/`module.exports`, loaded at runtime. ES Modules = `import`/`export`, analysed before running, and tree-shakable.**
@@ -1054,7 +1054,7 @@ TypeScript always lets you **write** `import`/`export`. The `module` and `module
 
 Interviewers love these in the online test. **Predict the output first, then open the answer.**
 
-### Output: var in a loop with setTimeout {mid}
+### Output: var in a loop with setTimeout {mid} {p2}
 
 ```js
 for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
@@ -1071,7 +1071,7 @@ for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
 - With **`let`**, each iteration gets **its own `i`**, so it prints 0, 1, 2.
 :::
 
-### Output: type coercion puzzles {basic}
+### Output: type coercion puzzles {basic} {p2}
 
 ```js
 console.log(1 + "2");    // ?
@@ -1100,7 +1100,7 @@ console.log(0.1 + 0.2 === 0.3); // ?
 "How do you compare floats safely?" → `Math.abs(a - b) < Number.EPSILON`, or work in integers (paise instead of rupees for money).
 :::
 
-### Output: hoisting with functions and variables {mid}
+### Output: hoisting with functions and variables {mid} {p2}
 
 ```js
 console.log(typeof foo);
@@ -1114,7 +1114,7 @@ console.log(typeof foo);
 **Why:** function declarations are hoisted first, so `foo` starts as a function; then `foo = 1` runs and overwrites it.
 :::
 
-### Output: this inside a nested function {mid}
+### Output: this inside a nested function {mid} {p2}
 
 ```js
 const obj = {
@@ -1131,7 +1131,7 @@ console.log(obj.arrow());
 **Why:** the inner regular function is a plain call, so `this` is `undefined`. The arrow function takes `this` from `arrow()`, which is `obj`.
 :::
 
-### Output: async ordering {adv}
+### Output: async ordering {adv} {p3}
 
 ```js
 async function a() { console.log("A1"); await null; console.log("A2"); }
@@ -1156,7 +1156,7 @@ console.log("E");
 
 Write your solution in the editor, press **▶ Run tests**, and open hints one at a time only if you're stuck. Your code is saved automatically.
 
-### Practice 1: Implement debounce {mid}
+### Practice 1: Implement debounce {mid} {p2}
 
 Write `debounce(fn, delay)` so that `fn` runs only once, `delay` ms after the **last** call.
 
@@ -1199,7 +1199,7 @@ function debounce(fn, delay) {
 **Explain it:** the timer ID lives in the closure. Every call cancels the previous timer, so only the last call survives the quiet period.
 :::
 
-### Practice 2: Flatten a nested array {basic}
+### Practice 2: Flatten a nested array {basic} {p2}
 
 `flatten([1, [2, [3, [4]], 5]])` → `[1, 2, 3, 4, 5]`. Don't use `.flat()`.
 
@@ -1233,7 +1233,7 @@ function flatten(arr) {
 **Explain it:** recursion handles any depth. Each nested array is flattened before being joined. Time complexity is O(n), where n is the total number of elements.
 :::
 
-### Practice 3: Group by a key {basic}
+### Practice 3: Group by a key {basic} {p2}
 
 `groupBy(tasks, "category")` → `{ work: [...], home: [...] }`. (You'll use this for dashboards like TaskFlow.)
 
@@ -1270,7 +1270,7 @@ function groupBy(items, key) {
 **Explain it:** one pass with `reduce`, so it's O(n). `??=` creates the array the first time a key is seen.
 :::
 
-### Practice 4: Memoize a function {mid}
+### Practice 4: Memoize a function {mid} {p2}
 
 `memoize(fn)` returns a function that caches results for the same arguments.
 
@@ -1315,7 +1315,7 @@ function memoize(fn) {
 **Explain it:** this trades memory for speed. It's the same idea as React's `useMemo` and server-side caching.
 :::
 
-### Practice 5: Write your own Promise.all {adv}
+### Practice 5: Write your own Promise.all {adv} {p3}
 
 `myPromiseAll(promises)` resolves with all results **in order**, or rejects as soon as one fails.
 
@@ -1364,7 +1364,7 @@ function myPromiseAll(promises) {
 **Explain it:** the results are stored by index to keep the order, the counter detects completion, and the first rejection rejects the whole thing (fail fast).
 :::
 
-### Practice 6: Deep clone an object {mid}
+### Practice 6: Deep clone an object {mid} {p2}
 
 Write `deepClone(obj)` without `structuredClone` or JSON. Handle nested objects and arrays.
 
@@ -1405,7 +1405,7 @@ function deepClone(value) {
 **Explain it:** recursion copies every level. **Follow-up:** "What about circular references?" Keep a `WeakMap` of already-copied objects and return the existing copy when you see one again.
 :::
 
-### Practice 7: Remove duplicates, keep the order {basic}
+### Practice 7: Remove duplicates, keep the order {basic} {p2}
 
 `unique([3, 1, 3, 2, 1])` → `[3, 1, 2]`.
 
